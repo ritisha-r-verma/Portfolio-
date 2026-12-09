@@ -1335,6 +1335,36 @@ a {
   color: #6b6255;
 }
 
+/* Poster mockup is mobile-only (shown in the media query below). */
+.cs-invitation-poster-mockup {
+  display: none;
+}
+
+/* Mobile: the faces image moves up under the heading, cropped to its first
+   two rows; the poster pair is replaced by a single poster mockup. */
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs-invitation .cs-parallax {
+    order: -1;
+  }
+
+  .cs-invitation .cs-parallax .cs-parallax-img {
+    aspect-ratio: 1461 / 860;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .cs-invitation-poster-pair {
+    display: none;
+  }
+
+  .cs-invitation-poster-mockup {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+}
+
 /* ==========================================================
    Research results, part one: an interactive carousel cycling
    through the four word-cloud images (auto-advancing, paused on
