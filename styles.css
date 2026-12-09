@@ -1100,6 +1100,11 @@ a {
   line-height: 1.4;
 }
 
+/* Static illustration is mobile-only (shown in the media query below). */
+.cs-pattern-static {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cs-pattern-tile,
   .cs-pattern-step {
@@ -1130,14 +1135,30 @@ a {
     z-index: 1;
   }
 
-  .cs-pattern-frame {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
+  /* Mobile: show the static illustration instead of the tile animation,
+     and let the steps flow as plain, fully visible text. */
+  .cs-pattern-sticky {
+    position: static;
+    height: auto;
   }
 
-  .cs-pattern-step {
-    min-height: 60vh;
+  .cs-pattern-frame {
+    display: none;
+  }
+
+  .cs-pattern-static {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .cs-pattern-step,
+  .cs-pattern-step.is-complete {
+    min-height: 0;
+    opacity: 1;
+    transform: none;
+    margin-top: clamp(24px, 6vw, 36px);
   }
 }
 
