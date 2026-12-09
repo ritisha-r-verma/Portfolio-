@@ -1521,8 +1521,22 @@ a {
     flex-direction: column;
   }
 
+  /* Mobile: the illustration pins to the top of the scroll area while the
+     findings scroll underneath it, then leaves with the end of the section.
+     The background matches the page so text is hidden as it passes under. */
+  .cs-research-findings {
+    gap: 0;
+  }
+
   .cs-research-illustration {
-    position: static;
+    position: sticky;
+    /* Sits just below the sticky progress bar (its padding-top + track + padding-bottom). */
+    top: calc(8px + clamp(26px, 3vw, 34px) + var(--gap));
+    z-index: 1;
+    flex: none;
+    align-self: stretch;
+    background: #F5F1E8;
+    padding-bottom: clamp(16px, 4vw, 24px);
   }
 }
 
