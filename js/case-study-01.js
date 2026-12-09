@@ -248,3 +248,83 @@
 
   start();
 })();
+
+// Click-to-enlarge: the research word clouds (carousel), the interview
+// insights infographic and the testimonial strip open in a full-screen overlay
+// (a native <dialog>, so Esc and focus handling come built in). Clicking
+// outside the picture or the close button closes it. A click that ends a drag
+// or swipe doesn't open it. The marquee's duplicate images (aria-hidden, there
+// only to make the loop seamless) open too, but aren't focusable.
+(function () {
+  const dialog = document.getElementById('csLightbox');
+  const big = document.getElementById('csLightboxImg');
+  const closeBtn = document.getElementById('csLightboxClose');
+  if (!dialog || !big || typeof dialog.showModal !== 'function') return;
+
+  const images = Array.from(document.querySelectorAll([
+    '.cs-carousel-slide img',
+    '.cs-gap-layout img[src*="interviewInsights"]',
+    '.cs-marquee-track img',
+  ].join(',')));
+  let opener = null;
+
+  // Scale the picture to the largest size that fits the overlay's content box
+  // (enlarging small ones such as the SVG infographic), keeping its proportions.
+  function fit() {
+    if (!dialog.open || !big.naturalWidth) return;
+    const cs = getComputedStyle(dialog);
+    const w = dialog.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = dialog.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const scale = Math.min(w / big.naturalWidth, h / big.naturalHeight);
+    big.style.width = Math.floor(big.naturalWidth * scale) + 'px';
+    big.style.height = Math.floor(big.naturalHeight * scale) + 'px';
+  }
+
+  function open(img, label) {
+    opener = img;
+    big.style.width = big.style.height = '';
+    big.alt = label;
+    big.src = img.currentSrc || img.src;
+    dialog.showModal();
+    if (big.complete) fit();
+  }
+
+  big.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+
+  images.forEach((img) => {
+    const hidden = img.getAttribute('aria-hidden') === 'true';
+    // A duplicate takes its description from the visible image with the same file.
+    const twin = hidden && images.find((o) => o !== img && o.src === img.src && o.alt);
+    const label = img.alt || (twin && twin.alt) || '';
+    img.classList.add('cs-zoomable');
+    if (!hidden) {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge image: ' + label);
+    }
+
+    let start = null;
+    img.addEventListener('pointerdown', (event) => { start = [event.clientX, event.clientY]; });
+    img.addEventListener('click', (event) => {
+      if (start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 6) return;
+      open(img, label);
+    });
+    img.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open(img, label);
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    big.removeAttribute('src');
+    if (opener && opener.tabIndex >= 0) opener.focus({ preventScroll: true });
+    opener = null;
+  });
+})();

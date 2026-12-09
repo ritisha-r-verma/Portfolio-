@@ -6246,3 +6246,86 @@ a {
     font-size: 1.5rem;
   }
 }
+
+/* ---- Case study 1: click-to-enlarge image overlay ---- */
+
+.cs-zoomable {
+  cursor: zoom-in;
+}
+
+.cs-zoomable:focus-visible {
+  outline: 3px solid #2EB2C2;
+  outline-offset: 3px;
+}
+
+.cs-lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(56px, 6vw, 72px) clamp(12px, 4vw, 48px) clamp(16px, 4vw, 48px);
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.cs-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cs-lightbox-in 220ms ease both;
+}
+
+.cs-lightbox::backdrop {
+  background: rgba(20, 18, 12, 0.86);
+}
+
+/* Sized to fit by js. The cream backing keeps transparent images (the word
+   clouds) readable against the dark backdrop. */
+.cs-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  background: #F5F1E8;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cs-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.cs-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cs-lightbox-close:focus-visible {
+  outline: 3px solid #2EB2C2;
+  outline-offset: 2px;
+}
+
+@keyframes cs-lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-lightbox[open] {
+    animation: none;
+  }
+}
