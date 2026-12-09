@@ -255,7 +255,8 @@
 })();
 
 // Click-to-enlarge: the research word clouds (carousel), the interview
-// insights infographic, the testimonial strip and the phone UI screens open in a full-screen overlay
+// insights infographic, the testimonial strip and the phone, smartwatch and
+// smart-glasses UI screens open in a full-screen overlay
 // (a native <dialog>, so Esc and focus handling come built in). Clicking
 // outside the picture or the close button closes it. A click that ends a drag
 // or swipe doesn't open it. The marquee's duplicate images (aria-hidden, there
@@ -271,6 +272,7 @@
     '.cs-gap-layout img[src*="interviewInsights"]',
     '.cs-marquee-track img',
     '.cs-screens-img',
+    '.cs-device-img',
   ].join(',')));
   let opener = null;
 
