@@ -191,7 +191,12 @@
   if (!images.length || !blocks.length || !('IntersectionObserver' in window)) return;
 
   function showScreen(n) {
-    images.forEach((img) => img.classList.toggle('is-active', img.dataset.screen === String(n)));
+    images.forEach((img) => {
+      const on = img.dataset.screen === String(n);
+      img.classList.toggle('is-active', on);
+      // Only the visible screen can be tabbed to (for click-to-enlarge).
+      if (img.classList.contains('cs-zoomable')) img.tabIndex = on ? 0 : -1;
+    });
   }
 
   const observer = new IntersectionObserver((entries) => {
@@ -250,7 +255,7 @@
 })();
 
 // Click-to-enlarge: the research word clouds (carousel), the interview
-// insights infographic and the testimonial strip open in a full-screen overlay
+// insights infographic, the testimonial strip and the phone UI screens open in a full-screen overlay
 // (a native <dialog>, so Esc and focus handling come built in). Clicking
 // outside the picture or the close button closes it. A click that ends a drag
 // or swipe doesn't open it. The marquee's duplicate images (aria-hidden, there
@@ -265,6 +270,7 @@
     '.cs-carousel-slide img',
     '.cs-gap-layout img[src*="interviewInsights"]',
     '.cs-marquee-track img',
+    '.cs-screens-img',
   ].join(',')));
   let opener = null;
 
@@ -278,11 +284,13 @@
     const scale = Math.min(w / big.naturalWidth, h / big.naturalHeight);
     big.style.width = Math.floor(big.naturalWidth * scale) + 'px';
     big.style.height = Math.floor(big.naturalHeight * scale) + 'px';
+    big.style.visibility = '';
   }
 
   function open(img, label) {
     opener = img;
     big.style.width = big.style.height = '';
+    big.style.visibility = 'hidden'; // until fit() has sized it, to avoid a flash at full size
     big.alt = label;
     big.src = img.currentSrc || img.src;
     dialog.showModal();
@@ -299,7 +307,9 @@
     const label = img.alt || (twin && twin.alt) || '';
     img.classList.add('cs-zoomable');
     if (!hidden) {
-      img.tabIndex = 0;
+      // The stacked phone screens: only the one showing is focusable.
+      const inactiveScreen = img.classList.contains('cs-screens-img') && !img.classList.contains('is-active');
+      img.tabIndex = inactiveScreen ? -1 : 0;
       img.setAttribute('role', 'button');
       img.setAttribute('aria-label', 'Enlarge image: ' + label);
     }

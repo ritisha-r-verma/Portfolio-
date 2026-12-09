@@ -1861,6 +1861,11 @@ a {
   opacity: 1;
 }
 
+/* The hidden screen sits on top in the stack; let taps reach the visible one. */
+.cs-screens-img:not(.is-active) {
+  pointer-events: none;
+}
+
 .cs-screens-copy {
   flex: 1 1 0%;
   min-width: 0;
