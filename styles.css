@@ -1,0 +1,6183 @@
+:root {
+  --black: #242424;
+  --white: #ffffff;
+  --card: #dcdcdc;
+  --accent: #2f7bf5;
+  --text: #111111;
+  --gap: clamp(8px, 1.1vw, 14px);
+  --frame-pad: clamp(8px, 1.4vw, 18px);
+  --case-content-max-width: 1300px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  background: var(--black);
+  color: var(--text);
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.frame {
+  height: 100dvh;
+  width: 100%;
+  background: var(--black);
+  padding: 0;
+  display: flex;
+  gap: var(--gap);
+  overflow: hidden;
+}
+
+/* ---------- Sidebar: fixed height, never scrolls ---------- */
+
+.sidebar {
+  flex: 0 0 clamp(260px, 27vw, 400px);
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  background: #F7F3E9;
+  border-radius: 0 6px 6px 0;
+  padding: var(--gap);
+}
+
+/* ---------- Nav rail: collapsed sidebar used on inner pages ---------- */
+
+.nav-rail {
+  flex: 0 0 clamp(84px, 9vw, 112px);
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  background: #F7F3E9;
+  border-radius: 0 6px 6px 0;
+  padding: var(--gap);
+}
+
+.rail-header {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--gap);
+}
+
+.rail-name {
+  display: none;
+  font-weight: 800;
+  color: #2b2118;
+}
+
+.rail-nav {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.rail-item {
+  flex: 1;
+  min-height: 0;
+  background: var(--white);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 4px;
+  color: #555;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.rail-item:hover {
+  background: #f2f2f2;
+}
+
+.rail-item svg {
+  width: clamp(16px, 1.6vw, 22px);
+  height: clamp(16px, 1.6vw, 22px);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rail-item span {
+  font-size: clamp(0.55rem, 0.75vw, 0.68rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rail-item.is-active {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* ---------- Content: the two right columns, scrolls independently ---------- */
+
+.content {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: var(--frame-pad) var(--frame-pad) var(--frame-pad) 0;
+  overflow-y: auto;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 0;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 4px;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Sidebar contents ---------- */
+
+/* ---------- Logo badge (sits above the photo card, its own div) ---------- */
+
+.logo-badge {
+  flex: 0 0 auto;
+  width: clamp(90px, 34%, 141px);
+}
+
+.logo-badge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Nav-rail logo (replaces the old profile photo slot) ---------- */
+
+.rail-logo {
+  width: 100%;
+}
+
+/* ---------- Photo card: cream backdrop with animated fluid blobs ---------- */
+
+.photo-card {
+  flex: 1.9;
+  position: relative;
+  display: block;
+  background: #F7F3E9;
+  padding: 0;
+  overflow: hidden;
+}
+
+.fluid-blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%;
+  mix-blend-mode: multiply;
+  animation: blob-drift 16s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.photo-card:hover .blob {
+  animation-play-state: running;
+}
+
+.blob-1 {
+  width: 65%;
+  height: 65%;
+  top: -12%;
+  left: -10%;
+  background: #F7E798;
+  opacity: 0.85;
+  animation-duration: 8s;
+}
+
+.blob-2 {
+  width: 65%;
+  height: 65%;
+  bottom: -10%;
+  left: -10%;
+  background: #989DEE;
+  opacity: 0.5;
+  animation-duration: 10s;
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 62%;
+  height: 62%;
+  bottom: -12%;
+  right: -14%;
+  background: #BCD9F5;
+  opacity: 0.75;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.blob-4 {
+  width: 58%;
+  height: 58%;
+  top: -10%;
+  right: -12%;
+  background: #989DEE;
+  opacity: 0.45;
+  animation-duration: 7s;
+  animation-delay: -2s;
+}
+
+.blob-5 {
+  width: 36%;
+  height: 36%;
+  bottom: 4%;
+  left: -8%;
+  background: #F7E798;
+  opacity: 0.55;
+  animation-duration: 11s;
+  animation-delay: -8s;
+}
+
+@keyframes blob-drift {
+  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { border-radius: 58% 42% 40% 60% / 60% 55% 45% 40%; transform: translate(4%, -3%) rotate(10deg) scale(1.05); }
+  50% { border-radius: 50% 50% 60% 40% / 40% 60% 40% 60%; transform: translate(-4%, 4%) rotate(-6deg) scale(0.96); }
+  75% { border-radius: 35% 65% 45% 55% / 55% 35% 65% 45%; transform: translate(3%, 3%) rotate(6deg) scale(1.03); }
+}
+
+.photo-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6% 6% 0;
+  overflow: hidden;
+}
+
+.photo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
+
+.intro-card {
+  flex: 1.2;
+  background: var(--white);
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: clamp(10px, 1.6vw, 20px);
+  gap: 8px;
+}
+
+.intro-card h1 {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.intro-card p {
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 46ch;
+}
+
+.social-card {
+  flex: 1;
+  background: var(--white);
+}
+
+/* ---------- Tile columns (Work / About) ---------- */
+
+.tile {
+  padding: clamp(14px, 2vw, 26px);
+  align-items: flex-start;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.tile:hover {
+  background: #cfcfcf;
+}
+
+.tile:active {
+  transform: scale(0.995);
+}
+
+.tile h2 {
+  font-size: clamp(1.2rem, 2.3vw, 2rem);
+  font-weight: 800;
+}
+
+.my-work { flex: 3; }
+.take-one { flex: 1; }
+
+.about-me { flex: 1; }
+.experiments { flex: 1.8; }
+
+/* ---------- Work grid: case-study cards, dynamic sizing ---------- */
+
+.work-grid {
+  grid-auto-rows: clamp(64px, 6.5vw, 96px);
+  grid-auto-flow: row dense;
+  align-content: start;
+}
+
+.project-card {
+  flex-direction: column;
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+}
+
+.project-card:active {
+  transform: scale(0.995);
+}
+
+.project-thumb {
+  flex: 1;
+  min-height: 0;
+  background: #cfcfcf;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-caption {
+  flex-shrink: 0;
+  padding: clamp(10px, 1.4vw, 16px);
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  font-weight: 800;
+}
+
+.span-short { grid-row: span 4; }
+.span-tall  { grid-row: span 6; }
+
+/* ---------- Placeholder panel: pages with content still TBD ---------- */
+
+.placeholder-panel {
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+  background: transparent;
+  border: 2px dashed #4a4a4a;
+}
+
+.placeholder-panel h2 {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--white);
+}
+
+.placeholder-panel p {
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 600;
+  color: #9a9a9a;
+}
+
+/* ---------- Case study: progress bar + scroll-snap sections ---------- */
+
+.case-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.progress-header {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: var(--case-content-max-width);
+  margin: clamp(38px, 4.4vw, 50px) auto 0;
+  padding-bottom: var(--gap);
+}
+
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: clamp(26px, 3vw, 34px);
+  background: var(--white);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--accent);
+  opacity: 0.35;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.progress-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.progress-marker {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 6px;
+  height: 6px;
+  background: var(--black);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.progress-handle {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: clamp(30px, 3.6vw, 42px);
+  background: #9a9a9a;
+  border-radius: 999px;
+  cursor: grab;
+  transition: background-color 0.15s ease;
+}
+
+.progress-handle:hover {
+  background: #7d7d7d;
+}
+
+.progress-handle.is-dragging {
+  background: var(--accent);
+  cursor: grabbing;
+}
+
+.progress-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: var(--white);
+  font-weight: 800;
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  padding: 6px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.progress-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--black);
+}
+
+.case-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  width: 100%;
+  max-width: var(--case-content-max-width);
+  margin: 0 auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.case-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.case-section {
+  flex-shrink: 0;
+  background: var(--card);
+  border-radius: 4px;
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.case-section h2 {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 800;
+  margin-bottom: clamp(10px, 1.4vw, 16px);
+}
+
+.case-section p {
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: #333;
+  /* max-width: 70ch; */
+}
+
+.case-section p + p {
+  margin-top: 12px;
+}
+
+.case-media {
+  background: #c4c4c4;
+  border-radius: 4px;
+  aspect-ratio: 16 / 6;
+  margin: clamp(14px, 2vw, 22px) 0;
+}
+
+/* ---------- Case study: rich per-project layouts (cs- prefix) ----------
+   Opt-in building blocks for custom case-study sections. Add "cs-section"
+   alongside "case-section" to use these instead of the plain gray template. */
+
+.case-scroll.cs-flow {
+  background: #F5F1E8;
+  color: #2b2118;
+  border-radius: 4px;
+  padding: clamp(24px, 3.5vw, 48px);
+  gap: 0;
+}
+
+.case-scroll.cs-flow .case-section {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  margin-top: clamp(32px, 4.5vw, 56px);
+}
+
+.case-scroll.cs-flow .case-section:first-child {
+  margin-top: 0;
+}
+
+.case-scroll.cs-flow .case-section:has(> .cs-divider:first-child) {
+  margin-top: 0;
+}
+
+.cs-section h2 {
+  color: #2B7A8C;
+}
+
+.cs-eyebrow-rule {
+  width: 48px;
+  height: 3px;
+  background: #3FA796;
+  margin: 10px 0 clamp(14px, 2vw, 22px);
+  border-radius: 2px;
+}
+
+.cs-divider {
+  position: relative;
+  border-bottom: 2px solid #3FA796;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.cs-divider-label {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 8px;
+  color: #2B7A8C;
+}
+
+.cs-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  
+}
+
+.cs-row + .cs-row,
+.cs-row + p,
+.cs-copy p + p {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.cs-lead p {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.cs-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-section .cs-highlight {
+  color: #E2603A;
+  font-weight: 700;
+}
+
+.cs-section .cs-strong {
+  font-weight: 800;
+}
+
+.cs-badge {
+  display: inline-block;
+  background: #E7E4DD;
+  color: #4a4237;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.cs-badge strong {
+  color: #E2603A;
+}
+
+.cs-tagged-image {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cs-tagged-image img,
+.cs-tagged-image video {
+  width: 100%;
+  display: block;
+}
+
+.cs-hotspot {
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #E2603A;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.cs-hotspot::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #2b2118;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.cs-hotspot:hover::after,
+.cs-hotspot.is-revealed::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cs-video-graphic {
+  cursor: pointer;
+}
+
+.cs-video-graphic video {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+}
+
+/* ---------- Lens grid: paragraph + stat-card layout ----------
+   A real grid this time: the text column spans both rows, so every
+   card/cell in columns 2-3 shares the same track width automatically
+   (no more per-row flex-ratio or JS width-matching workarounds). */
+
+.cs-lens-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr;
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: start;
+}
+
+.cs-lens-grid-text {
+  grid-row: span 2;
+}
+
+.cs-copy-group + .cs-copy-group {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.cs-lens-callout {
+  align-self: center;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+}
+
+/* ---------- Flip card: hover-flip on desktop, tap-flip on touch ---------- */
+
+.cs-flip-card {
+  aspect-ratio: 1 / 1;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.cs-flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-flip-card:hover .cs-flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.cs-flip-card.is-flipped .cs-flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.cs-flip-card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: clamp(14px, 2vw, 22px);
+  display: flex;
+  flex-direction: column;
+  /* Gives this face its own stacking context so the pattern's z-index: -1
+     below stays scoped to it (behind its own text, above its own
+     background). Without this, the front face — which unlike the back has
+     no transform of its own to create one implicitly — lets that z-index
+     escape to a distant ancestor, where it gets buried under this face's
+     own opaque background and disappears entirely. */
+  isolation: isolate;
+}
+
+/* Decorative squiggle drawn as an inline SVG (not a raster background-image)
+   so it stays crisp at any card size instead of stretching or pixelating.
+   preserveAspectRatio="none" lets it fill the card exactly like a
+   background would. Sits behind the text: absolutely positioned, so it's
+   pulled out of the face's flex layout and doesn't affect centering, and
+   z-index: -1 drops it behind the (non-positioned, so otherwise painted
+   on top regardless of DOM order) text content. */
+.cs-flip-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.cs-flip-pattern path {
+  fill: none;
+  stroke: #8FD1D9;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* The back face gets the same pattern, mirrored horizontally. */
+.cs-flip-card-back .cs-flip-pattern {
+  transform: scaleX(-1);
+}
+
+.cs-flip-card-front {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.cs-flip-stat {
+  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #2b2118;
+}
+
+.cs-flip-caption {
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
+  font-weight: 600;
+  color: #2b2118;
+}
+
+.cs-flip-card-back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.cs-flip-card-back p {
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #2b2118;
+}
+
+.cs-flip-source {
+  font-size: clamp(0.65rem, 0.85vw, 0.72rem) !important;
+}
+
+.cs-flip-source strong {
+  font-weight: 800;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs-lens-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-lens-grid-text {
+    grid-row: auto;
+  }
+
+  .cs-flip-card {
+    aspect-ratio: auto;
+    height: 240px;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .case-scroll.cs-flow .case-section:has(> .cs-divider:first-child) {
+    margin-top: clamp(32px, 4.5vw, 56px);
+  }
+
+  .cs-divider-label {
+    position: static;
+    display: block;
+    text-align: right;
+    margin-bottom: 8px;
+  }
+}
+
+/* ---------- Screen-reader-only utility ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Pattern assembly: sticky illustration + scrolling steps ----------
+   The four tiles sit absolutely-positioned inside a fixed-size frame at
+   their FINAL positions. Tiles 1 and 3 start shifted right by their own
+   width (translateX(100%)) and slide to translateX(0) in the next state,
+   so nothing about the frame's own size or grid ever changes mid-animation. */
+
+.cs-pattern-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #F5F1E8;
+  padding: clamp(10px, 1.5vw, 16px) 0;
+}
+
+.cs-pattern-heading--released {
+  position: static;
+}
+
+.cs-pattern-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 3vw, 40px);
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.cs-pattern-sticky {
+  flex: 0 0 44%;
+  position: sticky;
+  top: 15vh;
+  background: #F5F1E8;
+}
+
+.cs-pattern-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 321 / 401;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.cs-pattern-tile {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  opacity: 0;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+}
+
+.cs-pattern-tile-media {
+  position: absolute;
+  inset: clamp(3px, 0.6vw, 8px);
+  width: calc(100% - clamp(6px, 1.2vw, 16px));
+  height: calc(100% - clamp(6px, 1.2vw, 16px));
+  overflow: hidden;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.cs-pattern-tile-1 { top: 0; left: 0; transform: translateX(100%) scale(0.97); }
+.cs-pattern-tile-2 { top: 0; left: 50%; transform: scale(0.97); }
+.cs-pattern-tile-3 { top: 50%; left: 0; transform: translateX(100%) scale(0.97); }
+.cs-pattern-tile-4 { top: 50%; left: 50%; transform: scale(0.97); }
+
+.cs-pattern-frame:is([data-pattern-state="1"], [data-pattern-state="2"], [data-pattern-state="3"], [data-pattern-state="4"]) .cs-pattern-tile-1 {
+  opacity: 1;
+}
+
+.cs-pattern-frame[data-pattern-state="1"] .cs-pattern-tile-1 {
+  transform: translateX(100%) scale(1);
+}
+
+.cs-pattern-frame:is([data-pattern-state="2"], [data-pattern-state="3"], [data-pattern-state="4"]) .cs-pattern-tile-1 {
+  transform: translateX(0) scale(1);
+}
+
+.cs-pattern-frame:is([data-pattern-state="2"], [data-pattern-state="3"], [data-pattern-state="4"]) .cs-pattern-tile-2 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cs-pattern-frame:is([data-pattern-state="3"], [data-pattern-state="4"]) .cs-pattern-tile-3 {
+  opacity: 1;
+}
+
+.cs-pattern-frame[data-pattern-state="3"] .cs-pattern-tile-3 {
+  transform: translateX(100%) scale(1);
+}
+
+.cs-pattern-frame[data-pattern-state="4"] .cs-pattern-tile-3 {
+  transform: translateX(0) scale(1);
+}
+
+.cs-pattern-frame[data-pattern-state="4"] .cs-pattern-tile-4 {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cs-pattern-steps {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.cs-pattern-step {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.3;
+  transform: translateY(18px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.cs-pattern-step.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cs-pattern-step.is-complete {
+  opacity: 0.6;
+  transform: translateY(0);
+}
+
+.cs-pattern-eyebrow {
+  color: #2B7A8C;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  margin-bottom: 10px;
+}
+
+.cs-pattern-step p {
+  margin-top: 12px;
+}
+
+.cs-pattern-step p:first-of-type {
+  margin-top: 0;
+}
+
+.cs-pattern-stat {
+  margin-top: clamp(16px, 2.5vw, 28px);
+}
+
+.cs-pattern-stat-number {
+  display: block;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cs-pattern-stat-caption {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.cs-pattern-factors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-top: 14px;
+}
+
+.cs-pattern-factors li {
+  background: #F7E798;
+  color: #2b2118;
+  font-weight: 700;
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.cs-pattern-transition {
+  margin-top: clamp(18px, 2.5vw, 28px) !important;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-pattern-tile,
+  .cs-pattern-step {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs-pattern-heading {
+    position: static;
+    background: transparent;
+    padding: 0;
+  }
+
+  .cs-pattern-layout {
+    flex-direction: column;
+  }
+
+  .cs-pattern-sticky {
+    flex: none;
+    position: sticky;
+    top: 0;
+    height: 38vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+  }
+
+  .cs-pattern-frame {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+  }
+
+  .cs-pattern-step {
+    min-height: 60vh;
+  }
+}
+
+@media (max-height: 500px) {
+  .cs-pattern-sticky {
+    position: static;
+    height: auto;
+  }
+}
+
+/* ==========================================================
+   Invitation story: plain static content, no scroll effects —
+   just two .cs-row blocks (the general pattern used for
+   Overview etc. above).
+   ========================================================== */
+
+/* "My Role" button (top-right of the Overview section) and its modal. */
+.cs-has-role {
+  position: relative;
+}
+
+.case-scroll.cs-flow .cs-role-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 18px;
+  background: #2EB2C2;
+  color: #F5F1E8;
+  font: inherit;
+  font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.case-scroll.cs-flow .cs-role-btn:hover {
+  background: #279aa9;
+}
+
+.cs-role-btn:focus-visible,
+.cs-role-close:focus-visible {
+  outline: 3px solid #F7E798;
+  outline-offset: 2px;
+}
+
+.cs-role-dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  width: min(880px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.cs-role-dialog::backdrop {
+  background: rgba(20, 20, 20, 0.7);
+}
+
+.cs-role-panel {
+  position: relative;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 6px;
+  background: #2EB2C2;
+  color: #F5F1E8;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.45;
+}
+
+.cs-role-title {
+  padding-right: 40px;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 800;
+  color: #F5F1E8;
+}
+
+.cs-role-panel p {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.cs-role-list {
+  margin: clamp(14px, 2vw, 22px) 0 0 1.4em;
+}
+
+.cs-role-list li {
+  padding-left: 0.3em;
+}
+
+.cs-role-list li + li {
+  margin-top: clamp(10px, 1.5vw, 16px);
+}
+
+.cs-role-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #F5F1E8;
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cs-role-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Parallax image: the frame is exactly as tall as the text beside it (the
+   image is absolutely positioned, so it adds nothing to the row's height and
+   the row's default stretch makes the frame match the text). The image is
+   taller than the frame and slides up inside it as the row scrolls past —
+   the movement is set in js. Small screens keep it static. */
+.cs-parallax-row {
+  align-items: stretch;
+}
+
+.cs-parallax {
+  min-height: 260px;
+}
+
+.cs-parallax .cs-parallax-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs-parallax {
+    min-height: 0;
+  }
+
+  .cs-parallax .cs-parallax-img {
+    position: static;
+    min-height: 0;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-parallax .cs-parallax-img {
+    transform: none !important;
+  }
+}
+
+.cs-invitation-poster-pair {
+  display: flex;
+  gap: clamp(10px, 1.5vw, 18px);
+}
+
+.cs-invitation-poster-pair img {
+  width: 50%;
+  display: block;
+  border-radius: 6px;
+}
+
+.cs-invitation-caption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #6b6255;
+}
+
+/* ==========================================================
+   Research results, part one: an interactive carousel cycling
+   through the four word-cloud images (auto-advancing, paused on
+   hover), with a caption beside it explaining what they show.
+   ========================================================== */
+
+.cs-research-carousel-row {
+  display: grid;
+  grid-template-columns: 3fr 7fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.cs-research-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.cs-carousel-viewport {
+  overflow: hidden;
+  border-radius: 8px;
+  /* Fixed so the box doesn't balloon to the tallest of the four word
+     clouds (their aspect ratios differ) and leave blank space under
+     shorter ones — each slide is letterboxed into this instead. */
+  aspect-ratio: 3 / 2;
+}
+
+.cs-carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 450ms ease;
+}
+
+.cs-carousel-slide {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+.cs-carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cs-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cs-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #d8d2c4;
+  cursor: pointer;
+}
+
+.cs-carousel-dot.is-active {
+  background: #E2603A;
+}
+
+.cs-research-caption {
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+  color: #4a453c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-carousel-track {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  /* Stack to a single column, image leading — the row's DOM order puts
+     the caption first (for the desktop reading order), so the carousel
+     is pulled above it here with `order`. */
+  .cs-research-carousel-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-research-carousel {
+    order: -1;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================================
+   Research results, part two: the illustration stays pinned on
+   the left while the findings scroll past normally on the
+   right — plain sticky + normal flow, no crossfade needed.
+   Same lesson as elsewhere on this page: the sticky column pins
+   at a modest top offset and is left to size itself to its own
+   content (never forced to the full pane height), and the flex
+   row uses align-items: flex-start so the sticky column isn't
+   stretched to match the taller text column.
+   ========================================================== */
+
+.cs-research-findings {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.cs-research-illustration {
+  position: sticky;
+  top: 8vh;
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.cs-research-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.cs-research-findings-copy {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.cs-research-finding + .cs-research-finding {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.cs-research-subhead {
+  color: #E2603A;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 800;
+}
+
+.cs-research-finding p {
+  margin-top: 8px;
+}
+
+.cs-research-finding p + p,
+.cs-research-finding p + .cs-research-subhead {
+  margin-top: clamp(18px, 2.5vw, 28px);
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs-research-findings {
+    flex-direction: column;
+  }
+
+  .cs-research-illustration {
+    position: static;
+  }
+}
+
+/* ==========================================================
+   Responsibility gap: a looping strip of testimonial images
+   that drifts across the screen (paused while hovered), a short
+   caption, then the problem statement in a white box with the
+   same squiggle pattern as the flip cards.
+   ========================================================== */
+
+.cs-marquee {
+  overflow: hidden;
+  /* Bleeds off the right edge of the page like a ticker, while the left
+     edge stays aligned with the content. */
+  margin: clamp(20px, 3vw, 32px) calc(-1 * clamp(24px, 3.5vw, 48px)) 0 0;
+  padding-block: 6px;
+}
+
+/* The four images are listed twice in the markup; sliding the track by
+   exactly half its width lands the second set where the first began, so
+   the loop has no visible jump. Spacing is margin on each image (not
+   flex gap) so both halves are exactly equal in width. */
+.cs-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cs-marquee-scroll 50s linear infinite;
+}
+
+.cs-marquee:hover .cs-marquee-track {
+  animation-play-state: paused;
+}
+
+.cs-marquee-track img {
+  display: block;
+  flex: none;
+  height: clamp(150px, 20vw, 230px);
+  width: auto;
+  margin-right: clamp(14px, 2vw, 24px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes cs-marquee-scroll {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-marquee {
+    overflow-x: auto;
+  }
+
+  .cs-marquee-track {
+    animation: none;
+  }
+}
+
+.cs-gap-caption {
+  max-width: 34ch;
+  margin-top: clamp(18px, 2.5vw, 28px);
+}
+
+/* The infographic sits at a size where its small text stays readable —
+   taller than the view, so it simply scrolls past — while the testimonial
+   strip and caption pin beside it. Pinned at a modest top offset and sized
+   by their own content; the row uses align-items: flex-start so neither
+   column is stretched to match the other. */
+.cs-gap-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.cs-gap-image {
+  flex: 0 0 54%;
+  min-width: 0;
+}
+
+.cs-gap-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-gap-aside {
+  position: sticky;
+  top: 3vh;
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.cs-gap-aside .cs-marquee {
+  margin-top: 0;
+}
+
+.cs-gap-aside .cs-marquee-track img {
+  height: clamp(130px, 15vw, 200px);
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs-gap-layout {
+    flex-direction: column;
+  }
+
+  .cs-gap-image {
+    flex: none;
+    width: 100%;
+  }
+
+  .cs-gap-aside {
+    position: static;
+    width: 100%;
+  }
+}
+
+.cs-statement {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: clamp(20px, 3vw, 32px);
+  padding: clamp(28px, 5vw, 64px);
+  margin-top: clamp(32px, 5vw, 56px);
+  text-align: center;
+}
+
+.cs-statement p {
+  max-width: 26em;
+  margin: 0 auto;
+  font-size: clamp(1.25rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #F28268;
+}
+
+/* The box is much wider than a card, so keep the squiggle's line weight
+   constant in pixels rather than stretching with the SVG. */
+.cs-statement .cs-flip-pattern path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2.5;
+}
+
+/* ==========================================================
+   Design principles: the list of four principles stays pinned on
+   the left (inside a white rounded box) while the definition
+   beside it swaps in place as the reader scrolls through four
+   short .cs-principles-step markers (or clicks a principle to
+   jump straight to it).
+   Same lessons as the other sticky sections: pin at a modest top
+   offset and let the pinned block size to its own content; the
+   four panels share one grid cell so the box is as tall as the
+   tallest panel with no JS height syncing.
+   ========================================================== */
+
+.cs-principles-intro {
+  margin-top: clamp(14px, 2vw, 20px);
+}
+
+.cs-principles-sticky {
+  position: sticky;
+  top: 8vh;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: stretch;
+  margin: clamp(28px, 4vw, 48px) 8% 0;
+  padding: clamp(24px, 4vw, 44px) clamp(24px, 5vw, 56px);
+  background: #ffffff;
+  border-radius: clamp(20px, 3vw, 32px);
+}
+
+.cs-principles-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vw, 12px);
+  padding-right: clamp(20px, 4vw, 52px);
+}
+
+.cs-principle-tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  font: inherit;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: left;
+  color: #77726a;
+  cursor: pointer;
+  transition: color 300ms ease;
+}
+
+.cs-principle-tab:hover,
+.cs-principle-tab:focus-visible {
+  color: #4a453c;
+}
+
+.cs-principle-tab.is-active {
+  color: #E2603A;
+}
+
+.cs-principles-panels {
+  display: grid;
+  align-items: center;
+  border-left: 3px solid #E2603A;
+  padding-left: clamp(20px, 3vw, 40px);
+}
+
+.cs-principle-panel {
+  grid-area: 1 / 1;
+  max-width: 30em;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 350ms ease, transform 350ms ease, visibility 0s linear 350ms;
+}
+
+.cs-principle-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 350ms ease, transform 350ms ease, visibility 0s;
+}
+
+.cs-principle-panel h3 {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 800;
+  color: #111;
+}
+
+.cs-principle-panel p {
+  margin-top: 10px;
+}
+
+.cs-principles-step {
+  height: 16vh;
+}
+
+/* ==========================================================
+   The Sensory Loop: text-only — a centred lead-in line, then the
+   concept introduction.
+   ========================================================== */
+
+.cs-loop-intro p {
+  max-width: 44em;
+  margin: clamp(24px, 5vw, 64px) auto;
+  text-align: center;
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #111;
+}
+
+.cs-loop-copy {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.cs-loop-copy p + p,
+.cs-loop-copy p + .cs-loop-subhead {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.cs-section .cs-loop-copy .cs-loop-lead {
+  font-weight: 800;
+}
+
+.cs-loop-subhead {
+  margin-top: clamp(18px, 2.5vw, 28px);
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  font-weight: 800;
+  color: #F28268;
+}
+
+.cs-loop-subhead + p {
+  margin-top: 10px;
+}
+
+/* ==========================================================
+   Mapping interface: the phone stays pinned on the left while
+   the explanatory text scrolls normally on the right. The phone
+   crossfades from screen 1 to screen 2 once the screen-2 blocks
+   reach the middle of the view (see js). Same lessons as the
+   other sticky sections: modest top offset, pinned column sized
+   by its own content, flex row uses align-items: flex-start.
+   ========================================================== */
+
+.cs-screens-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.cs-screens-sticky {
+  position: sticky;
+  top: 3vh;
+  flex: 0 0 clamp(200px, 30%, 340px);
+  margin-left: clamp(0px, 4vw, 56px);
+}
+
+/* Both screens share one grid cell, so they sit exactly on top of each
+   other (same proportions) and the swap is a plain opacity crossfade. */
+.cs-screens-phone {
+  display: grid;
+}
+
+.cs-screens-img {
+  grid-area: 1 / 1;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  margin: 0 auto;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.cs-screens-img.is-active {
+  opacity: 1;
+}
+
+.cs-screens-copy {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding-block: clamp(8px, 4vh, 40px);
+}
+
+.cs-screens-block + .cs-screens-block {
+  margin-top: clamp(36px, 7vh, 72px);
+}
+
+.cs-screens-block h3 {
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #2B7A8C;
+}
+
+.cs-screens-block p {
+  margin-top: 10px;
+}
+
+.cs-screens-block p + p {
+  margin-top: 12px;
+}
+
+/* "The same layer could extend to other interfaces": the smartwatch and
+   smart glasses reuse the layout above — one image pinned on the left, its
+   text scrolling on the right — but each has a single image, so there is
+   nothing to swap. */
+.cs-extend-heading {
+  margin-top: clamp(48px, 8vw, 96px);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  color: #F28268;
+}
+
+.cs-device-label {
+  margin-top: clamp(24px, 4vw, 40px);
+  margin-bottom: clamp(12px, 2vw, 20px);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111;
+}
+
+.cs-device-layout .cs-screens-sticky {
+  flex-basis: clamp(220px, 36%, 420px);
+}
+
+.cs-device-layout--wide .cs-screens-sticky {
+  flex-basis: 50%;
+  margin-left: 0;
+}
+
+.cs-device-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+}
+
+.cs-extend-note {
+  max-width: 60em;
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.cs-extend-note + .cs-extend-note {
+  margin-top: clamp(12px, 2vw, 20px);
+}
+
+/* Closing reflection: text only. */
+.cs-reflection-copy {
+  margin-top: clamp(16px, 2.5vw, 28px);
+}
+
+.cs-reflection-copy p + p,
+.cs-reflection-copy p + ul,
+.cs-reflection-copy ul + p {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.cs-reflection-copy ul {
+  margin-left: 1.3em;
+}
+
+.cs-reflection-copy li {
+  padding-left: 0.3em;
+}
+
+.cs-reflection-copy li + li {
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-screens-img {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  /* Phone pins across the top of the view while the text scrolls under it. */
+  .cs-screens-layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .cs-screens-sticky {
+    flex: none;
+    margin-left: 0;
+    top: 0;
+    z-index: 2;
+    padding: 8px 0;
+    background: #F5F1E8;
+  }
+
+  .cs-screens-img {
+    max-height: 34vh;
+  }
+
+  .cs-device-layout .cs-screens-sticky,
+  .cs-device-layout--wide .cs-screens-sticky {
+    flex-basis: auto;
+  }
+
+  .cs-device-img {
+    max-height: 34vh;
+    margin: 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-principle-tab,
+  .cs-principle-panel,
+  .cs-principle-panel.is-active {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  /* No pin or scroll runway on small screens — the same tabs just work
+     by tapping, with the list on top and the definition underneath. */
+  .cs-principles-sticky {
+    position: static;
+    grid-template-columns: 1fr;
+    margin-inline: 0;
+    padding: 24px 20px;
+    row-gap: 20px;
+  }
+
+  .cs-principles-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    padding-right: 0;
+  }
+
+  .cs-principles-panels {
+    border-left: 0;
+    border-top: 3px solid #E2603A;
+    padding: 18px 0 0;
+    align-items: start;
+  }
+
+  .cs-principles-step {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   Case study 2: its own earthy palette. Scoped under .cs2 so case
+   study 1's colours are untouched.
+   ========================================================== */
+
+.cs2 {
+  --cs2-forest: #283618;
+  --cs2-olive: #606C38;
+  --cs2-cream: #FEFAE0;
+  --cs2-brown: #875C35;
+  --cs2-bark: #553922;
+  --cs2-bubble: #F2C46A;
+}
+
+.case-scroll.cs-flow.cs2 {
+  background: var(--cs2-cream);
+  color: var(--cs2-forest);
+}
+
+.cs2 .cs-section h2 {
+  color: var(--cs2-olive);
+}
+
+/* ---- Section 1: players photo with speech bubbles, text beside it ---- */
+
+.cs2-intro {
+  padding-bottom: 10px !important;
+  border-bottom: 3px solid var(--cs2-olive);
+}
+
+.cs2-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: stretch;
+}
+
+.cs2-players {
+  position: relative;
+  margin: 0;
+  /* Lets the bubbles size their text and padding in units of the picture's
+     own width (cqw), so they scale with it instead of with the window. */
+  container-type: inline-size;
+}
+
+.cs2-players img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs2-bubble {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  max-width: 19%;
+  padding: 1.3cqw 1.8cqw;
+  border-radius: 2cqw;
+  background: var(--cs2-bubble);
+  color: var(--cs2-bark);
+  font-size: max(10px, 1.6cqw);
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0;
+  transform: scale(0.6) translateY(6px);
+  transform-origin: var(--ox, 50%) var(--oy, 100%);
+  transition: opacity 380ms ease, transform 460ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  transition-delay: 0ms;
+}
+
+.cs2-players.is-playing .cs2-bubble {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 650ms + 250ms);
+}
+
+/* Tails: a small rotated square pointing toward the speaker. */
+.cs2-bubble::after {
+  content: '';
+  position: absolute;
+  width: 1.6cqw;
+  height: 1.6cqw;
+  background: var(--cs2-bubble);
+  transform: rotate(45deg);
+}
+
+.cs2-bubble--tail-bl { --ox: 10%; --oy: 100%; }
+.cs2-bubble--tail-br { --ox: 90%; --oy: 100%; }
+.cs2-bubble--tail-tl { --ox: 10%; --oy: 0%; }
+.cs2-bubble--tail-tr { --ox: 90%; --oy: 0%; }
+
+.cs2-bubble--tail-bl::after { bottom: -0.7cqw; left: 12%; }
+.cs2-bubble--tail-br::after { bottom: -0.7cqw; right: 12%; }
+.cs2-bubble--tail-tl::after { top: -0.7cqw; left: 12%; }
+.cs2-bubble--tail-tr::after { top: -0.7cqw; right: 12%; }
+
+.cs2-intro-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cs2-intro-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-intro-copy p,
+.case-scroll.cs-flow.cs2 .cs2-curious-copy p {
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-forest);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-intro-copy p + p,
+.case-scroll.cs-flow.cs2 .cs2-curious-copy p + p {
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+/* ---- Section 2: a question worth asking — text left, picture right ---- */
+
+.cs2-curious-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+}
+
+.cs2-curious-figure {
+  margin: 0;
+}
+
+.cs2-curious-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-accent {
+  font-weight: 800;
+  color: var(--cs2-olive);
+}
+
+.cs2-intro-copy strong {
+  font-weight: 800;
+  color: var(--cs2-brown);
+}
+
+.cs2-intro-copy h2 {
+  margin: clamp(20px, 3vw, 40px) 0 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-bubble,
+  .cs2-players.is-playing .cs2-bubble {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-intro-row,
+  .cs2-curious-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-curious-figure {
+    order: -1;
+  }
+
+  .cs2-bubble {
+    max-width: 33%;
+    font-size: max(9px, 2.6cqw);
+  }
+}
+
+/* ---- Section 3: mixed feelings — cards either side of a playable board ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-mixed p {
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-forest);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-mixed h2 + p {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-mixed p + p {
+  margin-top: 6px;
+}
+
+.cs2-mixed-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 17%, 200px) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(16px, 3vw, 40px);
+  row-gap: clamp(12px, 1.8vw, 20px);
+  margin-top: clamp(24px, 3.5vw, 44px);
+  padding-bottom: 40px;
+}
+
+.cs2-col-head {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cs2-col-head--welcomed {
+  color: var(--cs2-forest);
+}
+
+.cs2-col-head--lost {
+  color: var(--cs2-bark);
+}
+
+.cs2-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: clamp(10px, 1.4vw, 16px);
+}
+
+.cs2-card {
+  display: flex;
+  align-items: center;
+  min-height: 110px;
+  padding: clamp(14px, 2vw, 26px);
+  color: var(--cs2-cream);
+  box-shadow: 0 2px 4px rgba(40, 30, 10, 0.25);
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.cs2-cards--welcomed .cs2-card {
+  background: var(--cs2-forest);
+}
+
+.cs2-cards--lost .cs2-card {
+  background: var(--cs2-bark);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-card p {
+  font-size: clamp(0.85rem, 1.25vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cs2-cream);
+}
+
+@media (hover: hover) {
+  .cs2-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 20px rgba(40, 30, 10, 0.3);
+  }
+}
+
+.cs2-tabs {
+  display: none;
+}
+
+.cs2-board-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.cs2-board {
+  width: 100%;
+  aspect-ratio: 183 / 320;
+}
+
+.cs2-board-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Read out by screen readers but not shown, until the board is finished and
+   it carries the closing message. When shown it sits just under the board
+   without adding to the row's height, so the cards beside the board stay
+   exactly as tall as it. */
+.cs2-board-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cs2-board-hint.is-visible {
+  top: 100%;
+  left: -40%;
+  right: -40%;
+  width: auto;
+  height: auto;
+  margin: 8px 0 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  text-align: center;
+  animation: cs2-hint-in 500ms ease both;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-board-hint.is-visible {
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cs2-olive);
+}
+
+@keyframes cs2-hint-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The board itself (drawn by js/case-study-02.js) */
+.cs2-board-bg { fill: #FDD38E; }
+.cs2-board-cell { fill: var(--cs2-cream); }
+
+.cs2-die { cursor: pointer; }
+
+.cs2-die-body { fill: #fff; filter: drop-shadow(0 1px 1.5px rgba(40, 30, 10, 0.35)); }
+.cs2-die-pip { fill: #1d1d1d; }
+
+.cs2-die-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cs2-die.is-idle .cs2-die-spin {
+  animation: cs2-die-pulse 1.8s ease-in-out infinite;
+}
+
+.cs2-die.is-rolling .cs2-die-spin {
+  animation: cs2-die-roll 0.75s ease-in-out;
+}
+
+.cs2-die.is-nudge .cs2-die-spin {
+  animation: cs2-die-nudge 0.5s ease-in-out;
+}
+
+@keyframes cs2-die-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes cs2-die-roll {
+  0% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(150deg) scale(1.18); }
+  65% { transform: rotate(300deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes cs2-die-nudge {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-12deg); }
+  50% { transform: rotate(10deg); }
+  80% { transform: rotate(-5deg); }
+}
+
+/* Only the active token of each colour is clickable; the rest are scenery. */
+.cs2-token {
+  pointer-events: none;
+  transition: transform 170ms ease-out, opacity 280ms ease;
+}
+
+.cs2-token.is-active {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cs2-board.is-resetting .cs2-token {
+  transition: none;
+}
+
+.cs2-token-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 150ms ease;
+}
+
+.cs2-token--purple .cs2-token-body { fill: #C7A6F0; }
+.cs2-token--red .cs2-token-body { fill: #F47F78; }
+
+.cs2-token.is-active:hover .cs2-token-body {
+  transform: scale(1.18);
+}
+
+/* "Move me": a soft grow-and-shrink of the token itself, no outline. */
+.cs2-token.is-ready .cs2-token-body {
+  animation: cs2-token-pulse 1.1s ease-in-out infinite;
+}
+
+.cs2-token.is-gone {
+  opacity: 0;
+}
+
+.cs2-token.is-gone .cs2-token-body {
+  transform: scale(0.2);
+}
+
+/* Keyboard focus only (not mouse): a thin outline so keyboard users can see
+   where they are. */
+.cs2-token:focus,
+.cs2-die:focus {
+  outline: none;
+}
+
+.cs2-token:focus-visible .cs2-token-body,
+.cs2-die:focus-visible .cs2-die-body {
+  stroke: var(--cs2-forest);
+  stroke-width: 1.2;
+}
+
+.cs2-die.is-inactive {
+  cursor: default;
+}
+
+.cs2-token.is-hopping .cs2-token-body {
+  animation: cs2-token-hop 170ms ease-out;
+}
+
+@keyframes cs2-token-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+}
+
+@keyframes cs2-token-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-card,
+  .cs2-token,
+  .cs2-token-body {
+    transition: none;
+  }
+
+  .cs2-die.is-idle .cs2-die-spin,
+  .cs2-die.is-rolling .cs2-die-spin,
+  .cs2-die.is-nudge .cs2-die-spin,
+  .cs2-token.is-hopping .cs2-token-body,
+  .cs2-token.is-ready .cs2-token-body,
+  .cs2-board-hint.is-visible {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  /* Board goes horizontal and sits first; the two card groups become tabs. */
+  .cs2-mixed-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .cs2-col-head,
+  .cs2-col-gap {
+    display: none;
+  }
+
+  .cs2-mixed-grid {
+    padding-bottom: 0;
+  }
+
+  .cs2-board-wrap {
+    order: 1;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .cs2-board-hint.is-visible {
+    position: static;
+    margin-top: 10px;
+  }
+
+  .cs2-board {
+    aspect-ratio: 320 / 183;
+  }
+
+  .cs2-tabs {
+    order: 2;
+    display: flex;
+    gap: 8px;
+  }
+
+  .cs2-cards {
+    order: 3;
+  }
+
+  .cs2-mixed[data-tab="welcomed"] .cs2-cards--lost,
+  .cs2-mixed[data-tab="lost"] .cs2-cards--welcomed {
+    display: none;
+  }
+
+  .cs2-tab {
+    flex: 1;
+    padding: 10px 8px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: rgba(96, 108, 56, 0.14);
+    color: var(--cs2-forest);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .cs2-tab[data-cs2-tab="lost"].is-active {
+    background: var(--cs2-bark);
+    color: var(--cs2-cream);
+  }
+
+  .cs2-tab[data-cs2-tab="welcomed"].is-active {
+    background: var(--cs2-forest);
+    color: var(--cs2-cream);
+  }
+
+  .cs2-tab:focus-visible {
+    outline: 3px solid var(--cs2-bubble);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Section 4: not all games play by the same rules — category cards ---- */
+
+.cs2 {
+  --cs2-sand: #E3DEB6;
+  --cs2-sand-deep: #DAD4A6;
+  --cs2-olive-soft: #7B8553;
+  --cs2-rule: #B9B59B;
+  --cs2-tradeoff: #DDB191;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-games-intro p {
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-forest);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-games-intro p + p {
+  margin-top: 12px;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-games-intro .cs2-games-question {
+  font-weight: 800;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-games-section h2 + .cs2-games-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.cs2-games {
+  --cs2-games-gap: clamp(12px, 1.6vw, 18px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cs2-games-gap);
+  margin-top: clamp(24px, 3.5vw, 44px);
+}
+
+.cs2-panel {
+  display: none;
+}
+
+.cs2-gcard {
+  position: relative;
+  padding: clamp(18px, 2.2vw, 28px);
+  background: var(--cs2-sand);
+  color: var(--cs2-olive);
+  transition: background-color 200ms ease;
+}
+
+.cs2-gcard:hover {
+  background: var(--cs2-sand-deep);
+}
+
+.cs2-gcard:has(.cs2-gcard-btn:focus-visible) {
+  outline: 3px solid var(--cs2-olive);
+  outline-offset: 2px;
+}
+
+.cs2-gcard-title {
+  min-height: 2.5em;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--cs2-olive);
+}
+
+/* The whole card is the click target: the title's button stretches over it. */
+.cs2-gcard-btn {
+  all: unset;
+  cursor: pointer;
+}
+
+.cs2-gcard-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-gcard-games {
+  margin-top: 4px;
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cs2-olive-soft);
+}
+
+.cs2-gcard-rule {
+  margin: 12px 0;
+  border: 0;
+  border-top: 2px solid var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-gcard-takeaway {
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-olive);
+}
+
+.cs2-gcard-chev {
+  display: none;
+}
+
+/* Detail copy lives inside each card for small screens; on desktop the
+   pinned panel shows a copy of it instead. */
+.cs2-gdetail {
+  display: none;
+}
+
+.cs2-gdetail h4,
+.cs2-pane h4 {
+  margin: 0;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-gdetail p,
+.case-scroll.cs-flow.cs2 .cs2-pane p {
+  font-size: clamp(0.8rem, 1vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-gdetail p + p,
+.case-scroll.cs-flow.cs2 .cs2-pane p + p {
+  margin-top: 0;
+}
+
+.cs2-gdetail h4:first-child,
+.cs2-pane h4:first-child {
+  margin-top: 0;
+}
+
+.cs2-gmech {
+  margin-top: 10px;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-gdetail .cs2-gmech-name,
+.case-scroll.cs-flow.cs2 .cs2-pane .cs2-gmech-name {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.cs2-grule {
+  margin: 14px 0;
+  border: 0;
+  border-top: 2px solid var(--cs2-rule);
+}
+
+.cs2-gcols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px clamp(16px, 3vw, 40px);
+}
+
+.cs2-gtradeoff {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--cs2-tradeoff);
+}
+
+.cs2-gtradeoff h4,
+.case-scroll.cs-flow.cs2 .cs2-gtradeoff p {
+  color: var(--cs2-cream);
+}
+
+.cs2-gtradeoff p {
+  margin-top: 4px;
+}
+
+.cs2-gdetail-inner > h4:last-of-type {
+  margin-top: 0;
+}
+
+/* ---- Open state (desktop): the section becomes exactly one pane tall. The
+        detail panel fills the left, its text centred; the six cards sit in a
+        looping, scrollable list on the right; a tab joins the selected card to
+        the panel. ---- */
+
+/* Closed: the list wrapper dissolves so the cards are plain grid items. */
+.cs2-list {
+  display: contents;
+}
+
+.cs2-joinwrap {
+  display: none;
+}
+
+.cs2-games.is-open {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: var(--cs2-open-h, 80vh);
+}
+
+.cs2-games.is-open .cs2-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs2-games-gap);
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.cs2-games.is-open .cs2-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cs2-games.is-open .cs2-gcard {
+  flex: none;
+}
+
+.cs2-games.is-open .cs2-panel {
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cs2-sand);
+  animation: cs2-panel-in 520ms ease both;
+}
+
+/* Only scrolls if a card's detail is taller than the window. */
+.cs2-games.is-open .cs2-panel.is-scrollable {
+  overflow-y: auto;
+}
+
+/* The selected card keeps the panel's colour (no hover darkening) so the tab
+   reads as one piece with both. */
+.cs2-games.is-open .cs2-gcard.is-selected,
+.cs2-games.is-open .cs2-gcard.is-selected:hover {
+  background: var(--cs2-sand);
+}
+
+.cs2-panel-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs2-olive);
+  font: inherit;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.cs2-panel-close:hover {
+  background: rgba(96, 108, 56, 0.16);
+}
+
+.cs2-panel-close:focus-visible {
+  outline: 3px solid var(--cs2-olive);
+  outline-offset: 2px;
+}
+
+/* The tab: positioned over the gap between panel and the selected card by JS.
+   It overlaps both by a couple of pixels, so there is no seam, and extends
+   from the card toward the panel (and retracts back into the card). */
+.cs2-games.is-open .cs2-joinwrap {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cs2-join {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.cs2-join-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--cs2-sand);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms ease-in;
+}
+
+.cs2-join.is-on .cs2-join-fill {
+  transform: scaleX(1);
+  transition: transform 460ms cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+/* Panes are centred in the panel (top: 50%); taller-than-the-window ones start
+   at the top and the panel scrolls. */
+.cs2-pane {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  padding: clamp(18px, 2.2vw, 30px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% + 10px));
+  transition: opacity 380ms ease, transform 380ms ease, visibility 0s linear 380ms;
+}
+
+.cs2-pane.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+  transition: opacity 420ms ease 140ms, transform 420ms ease 140ms, visibility 0s;
+}
+
+.cs2-pane.is-tall {
+  top: 0;
+  transform: translateY(10px);
+}
+
+.cs2-pane.is-tall.is-active {
+  transform: none;
+}
+
+.cs2-pane-head h3 {
+  margin: 0;
+  padding-right: 36px;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-pane .cs2-pane-games {
+  margin-top: 4px;
+  color: var(--cs2-olive-soft);
+}
+
+.cs2-pane-rule {
+  margin: 12px 0 14px;
+  border: 0;
+  border-top: 2px solid var(--cs2-olive);
+}
+
+@keyframes cs2-panel-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-gcard,
+  .cs2-games.is-open .cs2-panel,
+  .cs2-pane,
+  .cs2-pane.is-active,
+  .cs2-join-fill,
+  .cs2-join.is-on .cs2-join-fill {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  /* One column; tapping a card expands its detail in place. */
+  .cs2-games,
+  .cs2-games.is-open {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-games.is-open .cs2-panel {
+    display: none;
+  }
+
+  .cs2-games.is-open .cs2-gcard {
+    grid-column: auto;
+  }
+
+  .cs2-games.is-open .cs2-gcard.is-selected::before {
+    display: none;
+  }
+
+  .cs2-gcard-title {
+    min-height: 0;
+    padding-right: 32px;
+  }
+
+  .cs2-gcard-chev {
+    display: block;
+    position: absolute;
+    top: clamp(20px, 5vw, 28px);
+    right: 22px;
+    width: 11px;
+    height: 11px;
+    border-right: 2px solid #1d1d1d;
+    border-bottom: 2px solid #1d1d1d;
+    transform: rotate(45deg);
+    transition: transform 300ms ease;
+  }
+
+  .cs2-gcard.is-expanded .cs2-gcard-chev {
+    top: clamp(24px, 6vw, 32px);
+    transform: rotate(-135deg);
+  }
+
+  .cs2-gdetail {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 420ms ease;
+  }
+
+  .cs2-gcard.is-expanded .cs2-gdetail {
+    grid-template-rows: 1fr;
+  }
+
+  .cs2-gdetail-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .cs2-gcard.is-expanded .cs2-gcard-takeaway {
+    display: none;
+  }
+
+  .cs2-gcols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 5: there was more to every move ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-moves p {
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-moves h2 + .cs2-moves-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-moves-intro p + p {
+  margin-top: 12px;
+}
+
+.cs2-moves-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.cs2-moves-item {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1.4vw, 16px);
+  margin: 0;
+}
+
+.cs2-moves-item img {
+  display: block;
+  flex: 0 0 62%;
+  width: 62%;
+  min-width: 0;
+  height: auto;
+}
+
+.cs2-moves-item figcaption {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  line-height: 1.35;
+  color: var(--cs2-forest);
+}
+
+.cs2-moves-item figcaption strong {
+  font-weight: 800;
+  color: #111;
+}
+
+.cs2-moves-close {
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-moves-close .cs2-moves-question {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-moves-close p + p {
+  margin-top: 6px;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-moves-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-moves-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cs2-moves-item img {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ---- Section 6: finding a role for the digital side ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-role p {
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-role h2 + .cs2-role-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-role-intro p + p {
+  margin-top: 12px;
+}
+
+.cs2-role-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.cs2-role-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cs2-role-text p {
+  margin: 0;
+}
+
+.cs2-fn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px) clamp(12px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Eight independent flip cards. Each flips around the edge the pointer came in
+   from (the js sets dir-* / axis-* on the card when it is flipped). */
+.cs2-fn {
+  display: grid;
+  perspective: 900px;
+  cursor: default;
+}
+
+.cs2-fn:focus {
+  outline: none;
+}
+
+.cs2-fn:focus-visible .cs2-fn-face {
+  outline: 3px solid var(--cs2-olive);
+  outline-offset: 2px;
+}
+
+.cs2-fn-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.cs2-fn-face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--cs2-sand);
+  text-align: center;
+  line-height: 1.25;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cs2-fn-front {
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 800;
+  color: #111;
+}
+
+.cs2-fn-back {
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  font-weight: 500;
+  color: var(--cs2-forest);
+}
+
+.cs2-fn.axis-y .cs2-fn-back { transform: rotateY(180deg); }
+.cs2-fn.axis-x .cs2-fn-back { transform: rotateX(180deg); }
+
+.cs2-fn.is-flipped.dir-left .cs2-fn-inner { transform: rotateY(-180deg); }
+.cs2-fn.is-flipped.dir-right .cs2-fn-inner { transform: rotateY(180deg); }
+.cs2-fn.is-flipped.dir-top .cs2-fn-inner { transform: rotateX(180deg); }
+.cs2-fn.is-flipped.dir-bottom .cs2-fn-inner { transform: rotateX(-180deg); }
+
+.case-scroll.cs-flow.cs2 .cs2-role-note {
+  margin-top: clamp(10px, 1.6vw, 18px);
+  text-align: center;
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-fn-inner {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-role-body {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-role-text {
+    gap: 12px;
+  }
+}
+
+/* ---- Section 7: every game needs a story — draggable newspaper clippings ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-story p {
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-story h2 + .cs2-story-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-story-intro p + p {
+  margin-top: 12px;
+}
+
+.cs2-story-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(16px, 3vw, 40px);
+  align-items: center;
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-story p.cs2-story-lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-story p.cs2-story-lead + p.cs2-story-lead {
+  margin-top: 14px;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-story p.cs2-story-title {
+  margin-top: 6px;
+  font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  font-size: clamp(2.2rem, 4.1vw, 4.2rem);
+  white-space: nowrap;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cs2-olive);
+}
+
+/* The clippings sit absolutely in a stage that keeps a fixed shape, so they
+   scale with the layout; dragging only adds a translate (--tx / --ty). */
+.cs2-story-stage {
+  position: relative;
+  aspect-ratio: 705 / 435;
+}
+
+.cs2-clip {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  z-index: var(--z, 1);
+  width: var(--w);
+  height: auto;
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 2px 6px rgba(40, 30, 10, 0.28));
+  transition: filter 160ms ease;
+}
+
+.cs2-clip.is-dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 18px rgba(40, 30, 10, 0.38));
+}
+
+.cs2-clip:focus {
+  outline: none;
+}
+
+.cs2-clip:focus-visible {
+  outline: 3px solid var(--cs2-olive);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-clip {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-story-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 8: an unlikely war — gameplay video beside a short note ---- */
+
+.cs2-game-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+.cs2-game-video {
+  margin: 0;
+  background: var(--cs2-forest);
+}
+
+.cs2-game-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-game-copy {
+  max-width: 28em;
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-game-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 9: the mechanics at a glance — emu tokens | rule | Old Mick tokens ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-mech-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-olive);
+}
+
+.cs2-mech-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.5vw, 44px);
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.cs2-mech-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: clamp(12px, 2.5vw, 36px);
+  align-items: center;
+}
+
+.cs2-mech-art {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  min-width: 0;
+}
+
+.cs2-mech-art--left { justify-content: center; }
+.cs2-mech-art--right { justify-content: center; }
+
+.cs2-mech-art img {
+  display: block;
+  width: auto;
+  height: clamp(70px, 10vw, 118px);
+  max-width: 48%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.cs2-mech-art img:only-child {
+  max-width: 100%;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-mech-text {
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-mech-text strong {
+  font-weight: 800;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  /* Each rule becomes: its text, then the two sides' tokens beside each other. */
+  .cs2-mech-row {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+
+  .cs2-mech-text {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .cs2-mech-art--left { grid-column: 1; grid-row: 2; }
+  .cs2-mech-art--right { grid-column: 2; grid-row: 2; }
+
+  .cs2-mech-art img {
+    height: clamp(56px, 18vw, 90px);
+  }
+}
+
+/* ---- Section 10: the rules looked good on paper — prototype video, cropped ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-proto-copy {
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+.cs2-proto-row {
+  display: grid;
+  --proto-w: min(calc(72vh * 0.764), 738px);
+  grid-template-columns: minmax(0, 26rem) var(--proto-w);
+  justify-content: start;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+/* The recording is a 1080 x 1080 square with the game in the middle; the crop
+   window below (x 172-910, y 44-1010 of the frame, 738 x 966) trims the black
+   bars. The video is scaled and offset inside it in percentages, so it stays
+   exact at any size. The width is also capped by the viewport height so the
+   whole portrait video fits on screen. */
+.cs2-proto-video {
+  position: relative;
+  justify-self: start;
+  width: 100%;
+  background: #0c0a08;
+}
+
+/* The cropped picture only has 738 x 966 real pixels. On high-density screens
+   one CSS pixel is 2+ device pixels, so cap the size to keep it at (or below)
+   1:1 and avoid stretching it soft. */
+@media (min-resolution: 1.5dppx) {
+  .cs2-proto-row {
+    --proto-w: min(calc(72vh * 0.764), 492px);
+  }
+}
+
+@media (min-resolution: 2dppx) {
+  .cs2-proto-row {
+    --proto-w: min(calc(72vh * 0.764), 369px);
+  }
+}
+
+@media (min-resolution: 3dppx) {
+  .cs2-proto-row {
+    --proto-w: min(calc(72vh * 0.764), 246px);
+  }
+}
+
+.cs2-proto-crop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 738 / 966;
+}
+
+.cs2-proto-crop video {
+  position: absolute;
+  display: block;
+  width: 146.34%;
+  height: auto;
+  left: -23.31%;
+  top: -4.55%;
+  max-width: none;
+}
+
+.cs2-proto-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: 0;
+  background: rgba(12, 10, 8, 0.28);
+  cursor: pointer;
+  transition: opacity 250ms ease, background-color 250ms ease;
+}
+
+.cs2-proto-btn span {
+  position: relative;
+  width: clamp(52px, 7vw, 72px);
+  height: clamp(52px, 7vw, 72px);
+  border-radius: 50%;
+  background: var(--cs2-cream);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 200ms ease;
+}
+
+/* play triangle */
+.cs2-proto-btn span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent var(--cs2-forest);
+}
+
+.cs2-proto-btn:hover span {
+  transform: scale(1.08);
+}
+
+.cs2-proto-btn:focus-visible {
+  outline: 3px solid var(--cs2-bubble);
+  outline-offset: -3px;
+}
+
+/* While playing the overlay fades away (click the video to pause again). */
+.cs2-proto-video.is-playing .cs2-proto-btn {
+  opacity: 0;
+}
+
+.cs2-proto-video.is-playing .cs2-proto-btn:hover,
+.cs2-proto-video.is-playing .cs2-proto-btn:focus-visible {
+  opacity: 1;
+}
+
+.cs2-proto-video.is-playing .cs2-proto-btn span::after {
+  left: 50%;
+  border-style: solid;
+  border-width: 0 5px;
+  border-color: var(--cs2-forest);
+  width: 6px;
+  height: 20px;
+  box-sizing: content-box;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-proto-btn,
+  .cs2-proto-btn span {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-proto-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-proto-video {
+    justify-self: center;
+    width: min(100%, 360px, 738px);
+  }
+}
+
+/* ---- Section 11: three things playing revealed — board screenshot with
+        notes either side and hand-drawn arrows (drawn by js) ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-rev-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+.cs2-rev-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(24px, 4.5vw, 64px);
+  align-items: stretch;
+  margin-top: clamp(24px, 3.5vw, 44px);
+}
+
+.cs2-rev-img {
+  margin: 0;
+  align-self: center;
+}
+
+.cs2-rev-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs2-rev-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 48px);
+  min-width: 0;
+}
+
+.cs2-ann-icons {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cs2-ann-icons img {
+  display: block;
+  width: auto;
+  height: clamp(34px, 4.6vw, 56px);
+  image-rendering: pixelated;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-ann-text {
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs2-olive);
+}
+
+.cs2-rev-arrows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cs2-rev-arrows path {
+  fill: none;
+  stroke: #E5482E;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-rev-close {
+  max-width: 34em;
+  margin: clamp(24px, 3.5vw, 44px) auto 0;
+  text-align: center;
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  /* No room for notes either side: the picture leads, then the four notes in
+     order, and the arrows are dropped. */
+  .cs2-rev-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-rev-img { order: -1; }
+
+  .cs2-rev-col {
+    display: contents;
+  }
+
+  .cs2-rev-arrows {
+    display: none;
+  }
+
+  .cs2-ann {
+    margin-top: 4px;
+  }
+}
+
+/* ---- Section 12: making the battlefield tangible — four token iterations ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-tokens p {
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-tokens h2 + .cs2-tokens-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-tokens-intro p + p {
+  margin-top: 12px;
+}
+
+.cs2-tokens-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.cs2-token-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+
+.cs2-token-copy h3 {
+  margin: 0 0 8px;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cs2-olive);
+}
+
+.cs2-token-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 20px);
+}
+
+/* Both photos in a pair sit in the same shape so the rows line up. */
+.cs2-token-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-token-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Case study 2: click-to-enlarge image overlay ---- */
+
+.cs2-zoomable {
+  cursor: zoom-in;
+}
+
+.cs2-zoomable:focus-visible {
+  outline: 3px solid var(--cs2-olive);
+  outline-offset: 3px;
+}
+
+.cs2-lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(16px, 4vw, 48px);
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+
+.cs2-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cs2-lightbox-in 220ms ease both;
+}
+
+.cs2-lightbox::backdrop {
+  background: rgba(20, 18, 12, 0.86);
+}
+
+.cs2-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cs2-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(254, 250, 224, 0.14);
+  color: #FEFAE0;
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.cs2-lightbox-close:hover {
+  background: rgba(254, 250, 224, 0.28);
+}
+
+.cs2-lightbox-close:focus-visible {
+  outline: 3px solid #F2C46A;
+  outline-offset: 2px;
+}
+
+@keyframes cs2-lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-lightbox[open] {
+    animation: none;
+  }
+}
+
+/* ---- Section 13: the camera could read it — board photo, notes and one arrow ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-read-intro p {
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-read h2 + .cs2-read-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-read-intro p + p {
+  margin-top: 12px;
+}
+
+.cs2-rev-stage--board {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.cs2-rev-stage--board .cs2-rev-col--left {
+  justify-content: flex-end;
+}
+
+.cs2-rev-stage--board .cs2-rev-col--right {
+  justify-content: center;
+  gap: clamp(18px, 2.6vw, 32px);
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-rev-stage--board {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 14: designing what players needed to understand ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-redesign-intro p,
+.case-scroll.cs-flow.cs2 .cs2-redesign-close {
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-redesign h2 + .cs2-redesign-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-redesign-intro p + p {
+  margin-top: 8px;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-redesign-intro p:last-child {
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+.cs2-rev-stage--redesign {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.1fr) minmax(0, 0.9fr);
+}
+
+.cs2-rev-stage--redesign .cs2-rev-col--left {
+  justify-content: flex-end;
+}
+
+.cs2-rev-stage--redesign .cs2-rev-col--right {
+  justify-content: flex-end;
+  padding-bottom: 14%;
+}
+
+.cs2-rev-img {
+  position: relative;
+}
+
+/* The "Tokens" note sits on the picture itself, in a translucent panel. */
+.cs2-ann--onimage {
+  position: absolute;
+  left: 13%;
+  bottom: 6%;
+  width: 40%;
+  padding: clamp(8px, 1vw, 14px);
+  background: rgba(40, 54, 24, 0.62);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-ann--onimage .cs2-ann-text {
+  font-size: clamp(0.68rem, 0.82vw, 0.78rem);
+  line-height: 1.4;
+}
+
+.cs2-ann.cs2-ann--onimage h3,
+.case-scroll.cs-flow.cs2 .cs2-ann--onimage .cs2-ann-text {
+  color: var(--cs2-cream);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-redesign-close {
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-rev-stage--redesign {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-rev-stage--redesign .cs2-rev-col--right {
+    padding-bottom: 0;
+  }
+
+  .cs2-ann--onimage {
+    position: static;
+    width: auto;
+    margin-top: 10px;
+  }
+}
+
+.cs2-ann h3 {
+  margin: 0 0 6px;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cs2-olive);
+}
+
+/* ---- Section 15: designing the screen around the table — three UI versions ---- */
+
+.case-scroll.cs-flow.cs2 .cs2-ui-intro p {
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-ui h2 + .cs2-ui-intro {
+  margin-top: clamp(8px, 1.2vw, 14px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-ui-intro p + p {
+  margin-top: 8px;
+}
+
+.cs2-ui-versions {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 6vw, 84px);
+  margin-top: clamp(24px, 3.5vw, 44px);
+}
+
+.cs2-rev-stage--ui {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.9fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
+  margin-top: 0;
+}
+
+.cs2-rev-stage--ui .cs2-rev-col--left,
+.cs2-rev-stage--ui .cs2-rev-col--right {
+  justify-content: space-around;
+}
+
+.cs2-rev-stage--v3 .cs2-rev-col--left {
+  justify-content: space-between;
+}
+
+.cs2-rev-stage--v3 .cs2-rev-col--right {
+  justify-content: flex-end;
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+.cs2-ver-copy {
+  align-self: center;
+  min-width: 0;
+}
+
+.cs2-ver-label {
+  margin-bottom: clamp(14px, 2.2vw, 28px);
+}
+
+.cs2-ver-label {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cs2-forest);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-ver-text {
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--cs2-forest);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-rev-stage--ui .cs2-ann-text {
+  font-weight: 600;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-ann-text strong {
+  font-weight: 800;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-rev-stage--ui {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-rev-stage--ui .cs2-rev-img {
+    order: -2;
+  }
+
+  .cs2-ver-copy {
+    order: -1;
+    align-self: start;
+  }
+}
+
+/* ---- Section 16: a battlefield that responded — three demo videos ---- */
+
+.cs2-vid-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vw, 64px);
+  margin-top: clamp(20px, 3vw, 36px);
+}
+
+.cs2-vid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 72px);
+  align-items: center;
+}
+
+.cs2-vid-row--flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.cs2-vid-row--flip .cs2-vid {
+  order: 2;
+}
+
+.cs2-vid {
+  position: relative;
+  background: #0c0a08;
+  aspect-ratio: 16 / 9;
+}
+
+.cs2-vid video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Small pause / play button in the corner (always visible). */
+.cs2-vid-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(254, 250, 224, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.cs2-vid-btn:hover {
+  transform: scale(1.08);
+  background: #FEFAE0;
+}
+
+.cs2-vid-btn:focus-visible {
+  outline: 3px solid var(--cs2-bubble);
+  outline-offset: 2px;
+}
+
+.cs2-vid-btn span {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* play triangle (shown while paused) */
+.cs2-vid-btn span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent var(--cs2-forest);
+}
+
+/* pause bars (shown while playing) */
+.cs2-vid.is-playing .cs2-vid-btn span::after {
+  left: 50%;
+  width: 4px;
+  height: 14px;
+  box-sizing: content-box;
+  border-width: 0 4px;
+  border-color: var(--cs2-forest);
+  background: transparent;
+}
+
+.case-scroll.cs-flow.cs2 .cs2-vid-text {
+  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs2-vid-row,
+  .cs2-vid-row--flip {
+    grid-template-columns: 1fr;
+  }
+
+  .cs2-vid-row--flip .cs2-vid {
+    order: 0;
+  }
+}
+
+/* ---- Section 17: what I took away — closing video and reflection ---- */
+
+.cs2-away-video {
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-away-copy p {
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs2-olive);
+}
+
+.cs2-away-copy {
+  margin-top: clamp(18px, 2.6vw, 32px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-away-copy p + p {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.case-scroll.cs-flow.cs2 .cs2-away-copy strong {
+  font-weight: 800;
+}
+
+/* ---- Click-to-sticker micro-interaction (desktop only; see js) ---- */
+
+.case-scroll.cs2 {
+  position: relative;
+}
+
+.cs2-sticker {
+  position: absolute;
+  height: 76px;
+  width: auto;
+  max-width: 120px;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  image-rendering: pixelated;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 6px rgba(40, 30, 10, 0.35));
+  animation: cs2-sticker-pop 480ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  transition: opacity 320ms ease, filter 160ms ease;
+}
+
+.cs2-sticker.is-dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 12px 12px rgba(40, 30, 10, 0.4));
+}
+
+.cs2-sticker.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes cs2-sticker-pop {
+  from { scale: 0.2; opacity: 0; }
+  60% { scale: 1.25; opacity: 1; }
+  to { scale: 1; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs2-sticker {
+    animation: none;
+  }
+}
+
+/* Mobile / touch / narrow windows: the feature is off, so hide any leftovers. */
+@media (max-width: 860px), (max-aspect-ratio: 3/4), (hover: none), (pointer: coarse) {
+  .cs2-sticker {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   Case study 3: its own palette (sage background, dusty-rose accent),
+   scoped under .cs3 so the other case studies are untouched.
+   ========================================================== */
+
+.cs3 {
+  --cs3-bg: #DBE4D9;
+  --cs3-ink: #232323;
+  --cs3-rose: #C06577;
+}
+
+.case-scroll.cs-flow.cs3 {
+  background: var(--cs3-bg);
+  color: var(--cs3-ink);
+}
+
+.cs3 .cs-section h2 {
+  color: var(--cs3-rose);
+}
+
+/* ---- Header: email cluster around the person, with the intro beside it ---- */
+
+.cs3-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+
+.cs3-cluster {
+  position: relative;
+  aspect-ratio: 380 / 335;
+}
+
+.cs3-person {
+  position: absolute;
+  left: 14%;
+  top: 22%;
+  width: 64%;
+  height: auto;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 500ms ease, transform 600ms cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.cs3-cluster.is-playing .cs3-person {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 450ms + 150ms);
+}
+
+.cs3-mail {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: auto;
+  z-index: 1;
+  filter: drop-shadow(0 3px 6px rgba(30, 40, 30, 0.22));
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transition: opacity 420ms ease, transform 520ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Stacking, back to front: the two top emails, the person, the two bottom
+   emails (children 4 and 5 of the cluster: the person is child 1). */
+.cs3-cluster .cs3-mail:nth-child(n + 4) {
+  z-index: 5;
+}
+
+.cs3-cluster.is-playing .cs3-mail {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 450ms + 150ms);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-intro-copy p {
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-intro-copy p + p {
+  margin-top: clamp(16px, 2.2vw, 28px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-intro-copy strong {
+  font-weight: 800;
+}
+
+.case-scroll.cs-flow.cs3 .cs3-intro-copy .cs3-question {
+  margin-top: clamp(20px, 3vw, 36px);
+  font-size: clamp(1.15rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--cs3-rose);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs3-person,
+  .cs3-cluster.is-playing .cs3-person,
+  .cs3-mail,
+  .cs3-cluster.is-playing .cs3-mail {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-intro-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 2: the brief started with articles ---- */
+
+.cs3-brief-row {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(12px, 1.8vw, 20px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-brief-copy p {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-brief-copy p + p {
+  margin-top: clamp(16px, 2.2vw, 26px);
+}
+
+.cs3-brief-art {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  justify-self: center;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-brief-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 3: how do you make a growing collection useful — comparison table ---- */
+
+.case-scroll.cs-flow.cs3 .cs3-collect-intro p,
+.case-scroll.cs-flow.cs3 .cs3-collect-close {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-collect h2 + .cs3-collect-intro {
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-collect-intro p + p {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-collect-close {
+  margin-top: clamp(18px, 2.6vw, 30px);
+}
+
+.cs3-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cs3-table-wrap {
+  position: relative; /* keeps the table's screen-reader text inside the scroller */
+  margin-top: clamp(20px, 3vw, 36px);
+  overflow-x: auto;
+}
+
+.cs3-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.cs3-table th,
+.cs3-table td {
+  padding: 0;
+  text-align: center;
+}
+
+.cs3-table thead th {
+  height: 40px;
+  padding: 6px 8px;
+  background: #E3F0EE;
+  font-size: clamp(0.65rem, 0.85vw, 0.78rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cs3-ink);
+}
+
+.cs3-table thead th.cs3-table-title {
+  background: transparent;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  font-weight: 800;
+}
+
+.cs3-table thead th:first-child,
+.cs3-table tbody th {
+  width: 36%;
+}
+
+.cs3-table tbody th {
+  display: table-cell;
+  height: 84px;
+  padding: 8px 12px;
+  background: #E3F0EE;
+  text-align: left;
+  font-weight: 400;
+}
+
+.cs3-table tbody th {
+  /* logo + description sit side by side inside the label cell */
+  white-space: normal;
+}
+
+.cs3-table tbody td {
+  height: 84px;
+  background: #E3F0EE;
+  vertical-align: middle;
+}
+
+.cs3-app-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cs3-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.cs3-app {
+  min-width: 0;
+  font-size: clamp(0.58rem, 0.75vw, 0.7rem);
+  line-height: 1.3;
+  color: var(--cs3-ink);
+}
+
+.cs3-app strong {
+  display: block;
+  font-weight: 800;
+}
+
+.cs3-app span {
+  display: block;
+}
+
+.cs3-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.cs3-mark svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs3-mark--yes { background: #4DB8A0; }
+.cs3-mark--no { background: #E5493A; }
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-table {
+    min-width: 560px;
+  }
+}
+
+/* ---- Section 4: before designing a new tool — interviews, with a "Process" overlay ---- */
+
+.cs3-habits-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-habits-copy p {
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-habits-copy p + p {
+  margin-top: clamp(16px, 2.4vw, 28px);
+}
+
+.cs3-habits-figure {
+  margin: 0;
+  text-align: center;
+}
+
+.cs3-habits-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2px 10px rgba(35, 45, 35, 0.18);
+}
+
+.cs3-process-link {
+  margin-top: 10px;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 500;
+  color: var(--cs3-rose);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.cs3-process-link:hover {
+  color: #a24c60;
+}
+
+.cs3-process-link:focus-visible,
+.cs3-process-close:focus-visible {
+  outline: 3px solid var(--cs3-rose);
+  outline-offset: 3px;
+}
+
+.cs3-process-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.cs3-process-dialog::backdrop {
+  background: rgba(25, 30, 25, 0.72);
+}
+
+.cs3-process-panel {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #BB7682 #B8C3B4;
+  background: #B8C3B4;
+  color: #fff;
+}
+
+/* --u is one unit of the original 396-wide artwork, so the whole sheet scales
+   together; text has a floor so it stays readable on phones. */
+.cs3-process-sheet {
+  container-type: inline-size;
+}
+
+.cs3-process-sheet > * {
+  --u: 0.2525cqw;
+}
+
+.cs3-process-sheet p,
+.cs3-process-sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs3-process-sheet .cs3-process-lead {
+  padding: 0 calc(var(--u) * 24);
+  font-size: calc(var(--u) * 14.6);
+  font-weight: 500;
+  line-height: 1.36;
+}
+
+.cs3-process-sheet > .cs3-process-lead:first-child {
+  padding-top: calc(var(--u) * 34);
+  padding-right: calc(var(--u) * 28);
+}
+
+/* proto-personas: two rose cards, each with its person breaking out sideways */
+.cs3-personas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 14);
+  margin: calc(var(--u) * 19) calc(var(--u) * 55) 0 calc(var(--u) * 49);
+}
+
+.cs3-persona {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--u) * 100);
+  border-radius: calc(var(--u) * 20);
+  background: #BB7682;
+}
+
+.cs3-persona img {
+  position: absolute;
+  bottom: 0;
+  height: auto;
+}
+
+.cs3-persona--new img {
+  left: calc(var(--u) * -24.5);
+  width: calc(var(--u) * 59.5);
+}
+
+.cs3-persona--senior img {
+  right: calc(var(--u) * -28);
+  width: calc(var(--u) * 58.5);
+  transform: scaleX(-1);
+}
+
+.cs3-process-sheet .cs3-persona ul {
+  display: grid;
+  gap: calc(var(--u) * 3.5);
+  padding-top: calc(var(--u) * 8);
+  padding-bottom: calc(var(--u) * 8);
+  font-size: max(11px, calc(var(--u) * 9));
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.cs3-process-sheet .cs3-persona--new ul {
+  padding-left: calc(var(--u) * 36);
+  padding-right: calc(var(--u) * 4);
+}
+
+.cs3-process-sheet .cs3-persona--senior ul {
+  padding-left: calc(var(--u) * 10);
+  padding-right: calc(var(--u) * 30);
+}
+
+.cs3-personas + .cs3-process-lead {
+  margin-top: calc(var(--u) * 20) !important;
+}
+
+/* interview objectives: rose bars, illustrations alternating left and right */
+.cs3-goal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(var(--u) * 299);
+  min-height: calc(var(--u) * 40);
+  margin: 0 auto;
+  border-radius: calc(var(--u) * 5);
+  background: #BB7682;
+}
+
+.cs3-goal img {
+  position: absolute;
+  height: auto;
+}
+
+.cs3-process-sheet .cs3-goal p {
+  padding-top: calc(var(--u) * 6);
+  padding-bottom: calc(var(--u) * 6);
+  font-size: max(11px, calc(var(--u) * 9));
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cs3-goal--updates  { margin-top: calc(var(--u) * 20) !important; }
+.cs3-goal--gather   { margin-top: calc(var(--u) * 29) !important; }
+.cs3-goal--document { margin-top: calc(var(--u) * 27) !important; }
+.cs3-goal--habits   { margin-top: calc(var(--u) * 28) !important; }
+.cs3-goal--pool     { margin-top: calc(var(--u) * 37) !important; }
+
+.cs3-goal--updates img  { left: calc(var(--u) * 8);  bottom: calc(var(--u) * 7);   width: calc(var(--u) * 48.5); }
+.cs3-goal--gather img   { right: calc(var(--u) * 5); bottom: calc(var(--u) * 4);   width: calc(var(--u) * 52); }
+.cs3-goal--document img { left: calc(var(--u) * 8);  bottom: calc(var(--u) * 6);   width: calc(var(--u) * 50); }
+.cs3-goal--habits img   { right: calc(var(--u) * 7); bottom: calc(var(--u) * 7);   width: calc(var(--u) * 38); }
+.cs3-goal--pool img     { left: calc(var(--u) * 8);  bottom: calc(var(--u) * 11);  width: calc(var(--u) * 99); }
+
+.cs3-process-sheet .cs3-goal--updates p,
+.cs3-process-sheet .cs3-goal--document p {
+  padding-left: calc(var(--u) * 69);
+  padding-right: calc(var(--u) * 8);
+}
+
+.cs3-process-sheet .cs3-goal--gather p {
+  padding-left: calc(var(--u) * 18);
+  padding-right: calc(var(--u) * 62);
+}
+
+.cs3-process-sheet .cs3-goal--habits p {
+  padding-left: calc(var(--u) * 18);
+  padding-right: calc(var(--u) * 50);
+}
+
+.cs3-process-sheet .cs3-goal--pool p {
+  padding-left: calc(var(--u) * 120);
+  padding-right: calc(var(--u) * 8);
+}
+
+.cs3-process-length {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 96);
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  margin-top: calc(var(--u) * 28);
+  padding: 0 calc(var(--u) * 53) 0 calc(var(--u) * 30);
+}
+
+.cs3-process-sheet .cs3-process-length .cs3-process-lead {
+  padding: 0;
+}
+
+.cs3-process-length img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cs3-process-sheet .cs3-process-end {
+  margin-top: calc(var(--u) * 26);
+  padding-bottom: calc(var(--u) * 30);
+}
+
+/* stays put while the sheet scrolls underneath */
+.cs3-process-close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(35, 35, 35, 0.55);
+  color: #fff;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cs3-process-close:hover {
+  background: rgba(35, 35, 35, 0.78);
+}
+
+/* narrow phones: personas one above the other */
+@media (max-width: 480px) {
+  /* keep the heading clear of the close button */
+  .cs3-process-sheet > .cs3-process-lead:first-child {
+    padding-top: 56px;
+  }
+
+  .cs3-personas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-left: calc(var(--u) * 70);
+    margin-right: calc(var(--u) * 70);
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-habits-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 5: useful knowledge existed — one finding at a time, with the
+   person and their quote on the right. The script adds .is-pinned (heading
+   stays, findings change with scroll) or .is-stacked (phones and very short
+   windows); without it everything simply reads top to bottom. ---- */
+
+.case-scroll.cs-flow.cs3 .cs3-useful-lead {
+  max-width: 34em;
+  margin-top: clamp(10px, 1.4vw, 16px);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.cs3-themes {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  margin-top: clamp(16px, 2.4vw, 28px);
+}
+
+.cs3-theme {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 58fr);
+  gap: 2%;
+  align-items: center;
+}
+
+.case-scroll.cs-flow.cs3 .cs3-theme-copy h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-theme-copy p {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.cs3-theme-voice {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.cs3-theme-quote {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 1.25em 1.4em;
+  border-radius: 24px;
+  background: #BB7682;
+  color: #fff;
+  font-size: clamp(0.82rem, 1.25vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.cs3-theme-quote strong {
+  font-weight: 800;
+}
+
+/* point of the speech bubble, towards the person */
+.cs3-theme-quote::after {
+  content: "";
+  position: absolute;
+  left: calc(100% - 1px);
+  top: 22%;
+  width: 20px;
+  height: 30px;
+  background: inherit;
+  clip-path: path("M0 0 C5 6 11 8 20 10 C11 15 5 22 0 30 Z");
+}
+
+.cs3-theme-person {
+  flex: none;
+  width: clamp(82px, 13vw, 170px);
+  height: auto;
+}
+
+.cs3-theme-person.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.cs3-theme-dots,
+.cs3-use-runway {
+  display: none;
+}
+
+/* pinned: findings share one spot and swap */
+.cs3-useful.is-pinned .cs3-use-pin {
+  position: sticky;
+  top: var(--pin-top, 12px);
+}
+
+.cs3-useful.is-pinned .cs3-use-runway {
+  display: block;
+}
+
+.cs3-useful.is-pinned .cs3-themes {
+  overflow: hidden;
+}
+
+.cs3-useful.is-pinned .cs3-theme {
+  grid-area: 1 / 1;
+  padding: 10px 0;
+  pointer-events: none;
+}
+
+.cs3-useful.is-pinned .cs3-theme-copy {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cs3-useful.is-pinned .cs3-theme-voice {
+  opacity: 0;
+  transform: translateX(110px);
+  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs3-useful.is-pinned .cs3-theme.is-past .cs3-theme-voice {
+  transform: translateX(-70px);
+}
+
+.cs3-useful.is-pinned .cs3-theme.is-active {
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.cs3-useful.is-pinned .cs3-theme.is-active .cs3-theme-copy {
+  opacity: 1;
+  transition: opacity 0.45s ease 0.18s;
+}
+
+.cs3-useful.is-pinned .cs3-theme.is-active .cs3-theme-voice {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease 0.14s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+.cs3-useful.is-pinned .cs3-theme-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.cs3-theme-dot {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cs3-theme-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(35, 35, 35, 0.25);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.cs3-theme-dot.is-active::before {
+  width: 28px;
+  background: #C06577;
+}
+
+.cs3-theme-dot:focus-visible {
+  outline: 3px solid var(--cs3-rose);
+  border-radius: 13px;
+}
+
+/* stacked: each finding fades up as it arrives */
+.cs3-useful.is-stacked .cs3-theme {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.6s ease, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs3-useful.is-stacked .cs3-theme.is-seen {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs3-useful.is-pinned .cs3-theme-voice,
+  .cs3-useful.is-pinned .cs3-theme.is-past .cs3-theme-voice {
+    transform: none;
+    transition: none;
+  }
+
+  .cs3-useful.is-stacked .cs3-theme {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-theme {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .cs3-theme-voice {
+    gap: 20px;
+  }
+
+  /* the person sits level with the middle of the bubble, so point there */
+  .cs3-theme-quote::after {
+    top: calc(50% - 42px);
+  }
+}
+
+/* ---- Section 6: an opportunity to make existing work more discoverable ---- */
+
+.case-scroll.cs-flow.cs3 .cs3-opp-intro p,
+.case-scroll.cs-flow.cs3 .cs3-opp-close {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-opp h2 + .cs3-opp-intro {
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-opp-intro p + p {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-opp-close {
+  margin-top: clamp(18px, 2.6vw, 30px);
+}
+
+/* Activity cards: a rose tile with the illustration breaking out of its top.
+   All measurements are relative to the card's own width (cqw). */
+.cs3-acts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 22px);
+  margin: clamp(14px, 2vw, 22px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs3-act {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 470 / 420;
+}
+
+.cs3-act::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 53.2cqw;
+  border-radius: 10.5cqw;
+  background: #BB7682;
+}
+
+.cs3-act img {
+  position: absolute;
+  height: auto;
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs3-act img.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.cs3-act--sharing img     { left: 18.1cqw; width: 72.3cqw; bottom: 15.3cqw; }
+.cs3-act--requesting img  { left: 5.3cqw;  width: 91cqw;   bottom: 20.5cqw; }
+.cs3-act--browsing img    { left: 10.2cqw; width: 81.3cqw; bottom: 17cqw; }
+.cs3-act--collections img { left: 16.4cqw; width: 67.7cqw; bottom: 15.3cqw; }
+
+.case-scroll.cs-flow.cs3 .cs3-act p {
+  position: absolute;
+  left: 8.5cqw;
+  right: 4cqw;
+  bottom: 6.2cqw;
+  margin: 0;
+  font-size: max(0.7rem, 6.7cqw);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .cs3-act:hover img {
+    translate: 0 -2.5cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs3-act img {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-acts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+}
+
+/* ---- The five interviewees, staggered. Positions and sizes are percentages of
+   the group, so the arrangement holds at any width. ---- */
+
+.cs3-interviewees {
+  position: relative;
+  aspect-ratio: 498 / 139.5;
+  margin-top: clamp(24px, 3.4vw, 44px);
+}
+
+.cs3-interviewee {
+  position: absolute;
+}
+
+.cs3-interviewee img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs3-interviewee--1 { left: 3.7%;  top: 21%;   width: 14.06%; }
+.cs3-interviewee--2 { left: 21.6%; top: 1.6%;  width: 13.86%; }
+.cs3-interviewee--3 { left: 42.2%; top: 19%;   width: 14.06%; }
+.cs3-interviewee--4 { left: 63%;   top: 0;     width: 14.26%; }
+.cs3-interviewee--5 { left: 81.1%; top: 22.2%; width: 14.56%; }
+
+/* Hover (focus or tap) a person: they bob up and down and their quote pops up
+   in a speech bubble underneath. */
+.cs3-interviewee-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cs3-interviewee-btn:focus-visible {
+  outline: 3px solid var(--cs3-rose);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.cs3-interviewee-btn img {
+  transform-origin: 50% 100%;
+}
+
+.cs3-interviewee.is-open .cs3-interviewee-btn img {
+  /* plays once each time: three bounces, each smaller than the last */
+  animation: cs3-wobble 1.6s ease-in-out 1;
+}
+
+@keyframes cs3-wobble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  16%      { transform: translateY(-9px) rotate(-2deg); }
+  33%      { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-7px) rotate(2deg); }
+  66%      { transform: translateY(0) rotate(0deg); }
+  83%      { transform: translateY(-4px) rotate(-1deg); }
+}
+
+.cs3-interviewee.is-open {
+  z-index: 5;
+}
+
+/* Bubble position and width are percentages of the person above it; --tail is
+   where the point sits along the bubble's top edge. */
+.cs3-say {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: var(--say-x);
+  width: var(--say-w);
+  padding: 0.95em 1.15em;
+  border-radius: 20px;
+  background: #BB7682;
+  box-shadow: 0 8px 22px rgba(35, 45, 35, 0.16);
+  color: #fff;
+  font-size: clamp(0.8rem, 1.45vw, 1rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.92);
+  transform-origin: var(--tail) 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    visibility 0s linear 0.2s;
+}
+
+.cs3-say strong {
+  font-weight: 800;
+}
+
+.cs3-say::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: calc(var(--tail) - 13px);
+  width: 26px;
+  height: 17px;
+  background: inherit;
+  clip-path: path("M0 17 C8 14 13 8 13 0 C15 9 19 14 26 17 Z");
+}
+
+.cs3-interviewee.is-open .cs3-say {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.cs3-interviewee--1 { --say-x: 3.6%; --say-w: 307%; --tail: 13%; }
+.cs3-interviewee--2 { --say-x: -11%; --say-w: 156%; --tail: 29%; }
+.cs3-interviewee--3 { --say-x: -18%; --say-w: 172%; --tail: 35%; }
+.cs3-interviewee--4 { --say-x: -50%; --say-w: 150%; --tail: 84%; }
+.cs3-interviewee--5 { --say-x: -50%; --say-w: 150%; --tail: 66%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs3-interviewee.is-open .cs3-interviewee-btn img {
+    animation: none;
+  }
+
+  .cs3-say {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* phones: three on top, two below, so nobody gets tiny */
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-interviewees {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 14px 5%;
+    aspect-ratio: auto;
+  }
+
+  .cs3-interviewee {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 27%;
+    max-width: 140px;
+  }
+
+  .cs3-interviewee--1,
+  .cs3-interviewee--3,
+  .cs3-interviewee--5 {
+    translate: 0 8px;
+  }
+
+  /* bubbles get a readable fixed width, opening towards the middle */
+  .cs3-say {
+    width: 210px;
+    font-size: 0.82rem;
+  }
+
+  .cs3-interviewee--1 .cs3-say { left: 0; --tail: 20%; }
+  .cs3-interviewee--2 .cs3-say { left: calc(50% - 105px); --tail: 50%; }
+  .cs3-interviewee--3 .cs3-say { left: auto; right: 0; --tail: 80%; }
+  .cs3-interviewee--4 .cs3-say { left: -30px; --tail: 35%; }
+  .cs3-interviewee--5 .cs3-say { left: auto; right: -30px; --tail: 65%; }
+}
+
+/* ---- Section 7: helping people find, assess and keep useful resources ---- */
+
+.case-scroll.cs-flow.cs3 .cs3-find-text {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-find h2 + .cs3-find-text {
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+/* Sideways image strips: scroll (or drag with a mouse), click to enlarge. */
+.cs3-strip {
+  display: flex;
+  gap: clamp(10px, 1.4vw, 18px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #C06577 rgba(35, 35, 35, 0.08);
+}
+
+.cs3-strip:focus-visible {
+  outline: 3px solid var(--cs3-rose);
+  outline-offset: 3px;
+}
+
+.cs3-strip--journeys {
+  --shot-h: clamp(190px, 26vw, 340px);
+  margin-top: clamp(18px, 2.6vw, 30px);
+}
+
+.cs3-strip--flows {
+  --shot-h: clamp(190px, 23vw, 300px);
+  min-width: 0;
+}
+
+.cs3-shot {
+  flex: none;
+  height: var(--shot-h);
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.cs3-shot img {
+  display: block;
+  height: 100%;
+  width: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cs3-shot:focus-visible {
+  outline: 3px solid var(--cs3-rose);
+  outline-offset: -3px;
+}
+
+.cs3-strip.is-dragging,
+.cs3-strip.is-dragging .cs3-shot {
+  cursor: grabbing;
+}
+
+.cs3-find-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: start;
+  margin-top: clamp(24px, 3.4vw, 40px);
+}
+
+/* Image overlay */
+.cs3-lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 64px clamp(12px, 3vw, 40px) clamp(12px, 3vw, 40px);
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.cs3-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs3-lightbox::backdrop {
+  background: rgba(25, 30, 25, 0.88);
+}
+
+.cs3-lightbox-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+}
+
+.cs3-lightbox-view img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.cs3-lightbox-view.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  width: max(2200px, 160vw);
+  height: auto;
+  cursor: zoom-out;
+}
+
+.cs3-lightbox-hint {
+  position: absolute;
+  top: 22px;
+  left: clamp(12px, 3vw, 40px);
+  right: 70px;
+  color: #DBE4D9;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.cs3-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(219, 228, 217, 0.16);
+  color: #DBE4D9;
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cs3-lightbox-close:hover {
+  background: rgba(219, 228, 217, 0.3);
+}
+
+.cs3-lightbox-close:focus-visible {
+  outline: 3px solid #C06577;
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-find-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Section 8: introducing Glopedia — naming workshop and visual language ---- */
+
+.case-scroll.cs-flow.cs3 .cs3-glo-text {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-glo h2 + .cs3-glo-text {
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+.cs3-glo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 59fr);
+  column-gap: 0;
+  padding-right: 4%;
+  align-items: start;
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-glo-vote {
+  margin-top: clamp(4px, 1.4vw, 18px);
+  padding-right: 12px;
+}
+
+.case-scroll.cs-flow.cs3 .cs3-glo-vote strong {
+  font-weight: 800;
+}
+
+.cs3-glo-session {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 4px 18px rgba(35, 45, 35, 0.14);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-glo-brand {
+  margin-top: clamp(24px, 3.4vw, 40px);
+}
+
+/* The component collage. Column ratios follow the artwork's own proportions so
+   neighbouring cards line up at any width. */
+.cs3-kit {
+  display: grid;
+  gap: clamp(10px, 1.6vw, 22px);
+  margin-top: clamp(16px, 2.2vw, 26px);
+}
+
+.cs3-kit-top {
+  display: grid;
+  grid-template-columns: minmax(0, 396fr) minmax(0, 160fr);
+  gap: 2.4%;
+  align-items: end;
+}
+
+.cs3-kit-requests {
+  display: grid;
+  gap: clamp(6px, 0.9vw, 12px);
+}
+
+.cs3-kit-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 174fr) minmax(0, 172fr) minmax(0, 211fr);
+  gap: 1.3%;
+  align-items: stretch;
+}
+
+.cs3-kit-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: start;
+}
+
+.cs3-request {
+  position: relative;
+  display: block;
+}
+
+.cs3-request::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border-radius: 1.3% / 3%;
+  box-shadow: 0 1px 5px rgba(35, 45, 35, 0.1);
+}
+
+/* the "No response" tag sits above this card's top edge */
+.cs3-request--card4::before {
+  top: 7.2%;
+}
+
+.cs3-request img {
+  position: relative;
+}
+
+.cs3-kit-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 1.5%;
+}
+
+/* "Responded to your request" notification, drawn in CSS. */
+.cs3-note {
+  container-type: inline-size;
+  width: 76%;
+  margin-left: 11%;
+}
+
+.cs3-note-body {
+  display: flex;
+  gap: 3.5cqw;
+  align-items: flex-start;
+  padding: 5.5cqw 5cqw;
+  background: #fff;
+  border-radius: 2.5cqw;
+  box-shadow: 0 1px 4px rgba(35, 45, 35, 0.12);
+}
+
+.cs3-note-avatar {
+  flex: none;
+  width: 8cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("assets/case-study-03/card5.png") 7.04% 83.2% / 2004% auto no-repeat;
+}
+
+.case-scroll.cs-flow.cs3 .cs3-note p {
+  display: grid;
+  gap: 1.6cqw;
+  margin: 0;
+  font-family: "Open Sans", "Segoe UI", sans-serif;
+  font-size: 4.5cqw;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #232323;
+}
+
+.cs3-note p small {
+  font-size: 3.7cqw;
+  color: #8b8b8b;
+}
+
+.cs3-note p em {
+  margin-top: 1.2cqw;
+  font-style: normal;
+  font-weight: 600;
+  color: #2E9E45;
+}
+
+/* Style guide board, drawn in CSS. --u is one unit of the original artwork,
+   so the whole board scales as a single picture. */
+.cs3-guide {
+  container-type: inline-size;
+  background: #fff;
+}
+
+.cs3-guide-grid {
+  --u: 0.2525cqw;
+  display: grid;
+  grid-template-columns: 130fr 127fr 139fr;
+  grid-template-rows: calc(var(--u) * 78) auto;
+  grid-template-areas:
+    "colors font icons"
+    "ui     grid grid";
+  min-height: calc(var(--u) * 172);
+  padding: calc(var(--u) * 6) 0 calc(var(--u) * 4) calc(var(--u) * 11);
+  font-family: "Open Sans", "Segoe UI", sans-serif;
+  color: #141414;
+}
+
+.cs3-guide-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.cs3-guide-colors  { grid-area: colors; }
+.cs3-guide-font    { grid-area: font; }
+.cs3-guide-icons   { grid-area: icons; }
+.cs3-guide-ui      { grid-area: ui; }
+.cs3-guide-gridsys { grid-area: grid; }
+
+.cs3-guide-title {
+  font-size: calc(var(--u) * 8.4);
+  font-weight: 700;
+  padding-bottom: calc(var(--u) * 1);
+  background: linear-gradient(#9fd6c4, #9fd6c4) left bottom / calc(var(--u) * 16) calc(var(--u) * 1.2) no-repeat;
+}
+
+.cs3-guide-note {
+  font-size: calc(var(--u) * 6);
+  color: #555;
+}
+
+.cs3-swatches {
+  display: flex;
+  gap: calc(var(--u) * 10);
+  margin: calc(var(--u) * 11) 0 calc(var(--u) * 9);
+}
+
+.cs3-swatches i {
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+  border-radius: 50%;
+  background: #3DAA43;
+}
+
+.cs3-swatches i:nth-child(2) { background: #F1F2F1; box-shadow: inset 0 0 0 1px #dcdedc; }
+.cs3-swatches i:nth-child(3) { background: #fff; box-shadow: inset 0 0 0 1px #d4d6d4; }
+
+.cs3-font-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  margin-top: calc(var(--u) * 9);
+}
+
+.cs3-font-row b {
+  font-size: calc(var(--u) * 25);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cs3-font-row > span {
+  display: grid;
+}
+
+.cs3-font-row strong {
+  font-size: calc(var(--u) * 7.6);
+}
+
+.cs3-font-row small {
+  font-size: calc(var(--u) * 6);
+  color: #8a8a8a;
+}
+
+.cs3-icon-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  height: calc(var(--u) * 10);
+  margin-top: calc(var(--u) * 6);
+  white-space: nowrap;
+}
+
+.cs3-icon-row:nth-of-type(n + 3) {
+  margin-top: calc(var(--u) * 5);
+}
+
+.cs3-ic {
+  flex: none;
+  width: calc(var(--u) * 8.6);
+  height: calc(var(--u) * 8.6);
+  fill: none;
+  stroke: #222;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs3-count {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
+  margin-left: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 7);
+  font-weight: 600;
+}
+
+.cs3-icon-row .cs3-guide-note {
+  margin-left: calc(var(--u) * 5);
+}
+
+.cs3-guide-example {
+  margin: calc(var(--u) * 9) 0 calc(var(--u) * 5) calc(var(--u) * 2);
+  font-size: calc(var(--u) * 7);
+}
+
+.cs3-btn-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+}
+
+.cs3-demo-btn {
+  display: inline-block;
+  min-width: calc(var(--u) * 36);
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 3);
+  border: 1px solid #3DAA43;
+  border-radius: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 6);
+  text-align: center;
+  color: #2E9E45;
+}
+
+.cs3-demo-btn--primary {
+  background: #3DAA43;
+  color: #fff;
+}
+
+.cs3-demo-link {
+  font-size: calc(var(--u) * 6);
+  color: #2F6FD0;
+}
+
+.cs3-gridsys {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(var(--u) * 2.2);
+  width: calc(var(--u) * 111);
+  height: calc(var(--u) * 63);
+  margin-top: calc(var(--u) * 6);
+  padding: 0 calc(var(--u) * 5);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+.cs3-gridsys i {
+  background: #DCEBFA;
+}
+
+.cs3-gridsys::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 5);
+  right: calc(var(--u) * 5);
+  top: 20%;
+  bottom: 38%;
+  border-top: 1px solid #5b6b7d;
+  border-bottom: 1px solid #9fb2c8;
+}
+
+/* Scroll-in: each piece rises and fades into place. Hidden only once the
+   script is running, so nothing is lost without it. */
+.cs3-reveal-ready .cs3-reveal {
+  opacity: 0;
+  translate: 0 34px;
+  scale: 0.97;
+  transition:
+    opacity 0.7s ease,
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 130ms);
+}
+
+.cs3-reveal-ready .cs3-reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.cs3-reveal-ready .cs3-guide-block {
+  opacity: 0;
+  translate: 0 10px;
+  transition: opacity 0.5s ease, translate 0.5s ease;
+}
+
+.cs3-reveal-ready .cs3-reveal.is-in .cs3-guide-block {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(250ms + var(--k) * 110ms);
+}
+
+/* the prototype recordings are large, so they travel further and a bit slower */
+.cs3-reveal-ready .cs3-reveal--video {
+  translate: 0 80px;
+  scale: 0.9;
+  transition:
+    opacity 0.8s ease,
+    translate 1s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+.cs3-reveal-ready .cs3-reveal--video.is-in {
+  translate: 0 0;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs3-reveal-ready .cs3-reveal,
+  .cs3-reveal-ready .cs3-guide-block {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-glo-row,
+  .cs3-kit-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .cs3-glo-row {
+    padding-right: 0;
+  }
+
+  /* the board reflows into two columns so its text stays legible */
+  .cs3-guide-grid {
+    --u: 0.37cqw;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "colors font"
+      "icons  icons"
+      "ui     ui"
+      "grid   grid";
+    row-gap: calc(var(--u) * 14);
+    min-height: 0;
+    padding: calc(var(--u) * 12);
+  }
+
+  .cs3-kit-requests,
+  .cs3-kit-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cs3-kit-requests {
+    align-items: end;
+  }
+
+  .cs3-kit-stack {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
+/* ---- Section 9: bringing the experience together — four flows, one recording each ---- */
+
+.case-scroll.cs-flow.cs3 .cs3-bring-intro,
+.case-scroll.cs-flow.cs3 .cs3-flow p {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-bring h2 + .cs3-bring-intro {
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+.cs3-flows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4.5vw, 56px);
+  margin-top: clamp(18px, 2.6vw, 30px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-flow h3 {
+  margin: 0 0 4px;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cs3-ink);
+}
+
+.cs3-video {
+  position: relative;
+  width: 74%;
+  margin: clamp(14px, 2vw, 22px) auto 0;
+  aspect-ratio: 1500 / 870;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(35, 45, 35, 0.14);
+}
+
+.cs3-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Pause / play button in the corner (always visible). */
+.cs3-video-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #C06577;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.cs3-video-btn:hover {
+  transform: scale(1.08);
+  background: #A94F62;
+}
+
+.cs3-video-btn:focus-visible {
+  outline: 3px solid #232323;
+  outline-offset: 2px;
+}
+
+.cs3-video-btn span {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* play triangle (shown while paused) */
+.cs3-video-btn span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent #fff;
+}
+
+/* pause bars (shown while playing) */
+.cs3-video.is-playing .cs3-video-btn span::after {
+  left: 50%;
+  width: 4px;
+  height: 14px;
+  box-sizing: content-box;
+  border-width: 0 4px;
+  border-color: #fff;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  .cs3-video {
+    width: 100%;
+  }
+
+  .cs3-video-btn {
+    right: 6px;
+    bottom: 6px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---- Section 10: learning to look beyond the initial brief (closing text) ---- */
+
+.cs3-learn-copy {
+  margin-top: clamp(10px, 1.4vw, 16px);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-learn-copy p {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--cs3-ink);
+}
+
+.case-scroll.cs-flow.cs3 .cs3-learn-copy p + p {
+  margin-top: clamp(16px, 2.2vw, 26px);
+}
+
+/* ==========================================================
+   Page transitions: the left panel, logo, and nav boxes morph
+   into their new positions across page navigations instead of
+   an instant cut. Unsupported browsers just navigate normally.
+   ========================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+.sidebar,
+.nav-rail {
+  view-transition-name: side-panel;
+}
+
+.logo-badge {
+  view-transition-name: site-logo;
+}
+
+.my-work,
+.rail-item[href="my-work.html"] {
+  view-transition-name: nav-my-work;
+}
+
+.take-one,
+.rail-item[href="take-one.html"] {
+  view-transition-name: nav-take-one;
+}
+
+.about-me,
+.rail-item[href="about-me.html"] {
+  view-transition-name: nav-about-me;
+}
+
+.experiments,
+.rail-item[href="experiments.html"] {
+  view-transition-name: nav-experiments;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* ==========================================================
+   Responsive: below this, stack everything and allow scroll
+   ========================================================== */
+
+@media (max-width: 860px), (max-aspect-ratio: 3/4) {
+  body {
+    overflow-y: auto;
+  }
+
+  .frame {
+    height: auto;
+    min-height: 100dvh;
+    padding: var(--frame-pad);
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .sidebar {
+    flex: none;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .nav-rail {
+    flex: none;
+    height: auto;
+    gap: 10px;
+    border-radius: 6px;
+  }
+
+  .rail-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rail-logo {
+    width: 64px;
+    flex-shrink: 0;
+  }
+
+  .rail-name {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  .rail-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+
+  .rail-item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+
+  .rail-item span {
+    font-size: 0.72rem;
+  }
+
+  .rail-item svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .content {
+    flex: none;
+    height: auto;
+    min-width: 100%;
+    grid-template-columns: 1fr;
+    padding: 0;
+    overflow-y: visible;
+  }
+
+  .take-one-content {
+    height: 80vh;
+  }
+
+  .work-grid {
+    grid-auto-rows: auto;
+  }
+
+  .project-card,
+  .span-short,
+  .span-tall {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .project-thumb {
+    aspect-ratio: 4 / 3;
+  }
+
+  .case-content {
+    flex: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .progress-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--black);
+    padding-top: 8px;
+  }
+
+  .case-scroll {
+    flex: none;
+    height: auto;
+    overflow-y: visible;
+    scroll-snap-type: none;
+  }
+
+  .col {
+    flex-direction: column;
+  }
+
+  .photo-card {
+    aspect-ratio: 4 / 3;
+    flex: none;
+  }
+
+  .intro-card,
+  .social-card {
+    flex: none;
+    min-height: 90px;
+  }
+
+  .tile {
+    flex: none;
+    min-height: 140px;
+  }
+
+  .my-work,
+  .experiments {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-card h1 {
+    font-size: 1.5rem;
+  }
+}
