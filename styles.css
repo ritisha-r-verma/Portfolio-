@@ -1318,30 +1318,22 @@ a {
   }
 }
 
-.cs-invitation-poster-pair {
-  display: flex;
-  gap: clamp(10px, 1.5vw, 18px);
-}
-
-.cs-invitation-poster-pair img {
-  width: 50%;
-  display: block;
-  border-radius: 6px;
-}
-
 .cs-invitation-caption {
   margin-top: 8px;
   font-size: 0.85rem;
   color: #6b6255;
 }
 
-/* Poster mockup is mobile-only (shown in the media query below). */
+/* The recruitment poster, photographed in place on campus. */
 .cs-invitation-poster-mockup {
-  display: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 
 /* Mobile: the faces image moves up under the heading, cropped to its first
-   two rows; the poster pair is replaced by a single poster mockup. */
+   two rows. */
 @media (max-width: 860px), (max-aspect-ratio: 3/4) {
   .cs-invitation .cs-parallax {
     order: -1;
@@ -1353,16 +1345,6 @@ a {
     object-position: top;
   }
 
-  .cs-invitation-poster-pair {
-    display: none;
-  }
-
-  .cs-invitation-poster-mockup {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-  }
 }
 
 /* ==========================================================
