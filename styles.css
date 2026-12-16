@@ -7,6 +7,9 @@
   --gap: clamp(8px, 1.1vw, 14px);
   --frame-pad: clamp(8px, 1.4vw, 18px);
   --case-content-max-width: 1300px;
+  /* Height of the sticky progress bar on small screens (padding-top + track +
+     padding-bottom): mobile sticky elements pin below it. */
+  --progress-bar-height: calc(8px + clamp(26px, 3vw, 34px) + var(--gap));
 }
 
 * {
@@ -1512,8 +1515,7 @@ a {
 
   .cs-research-illustration {
     position: sticky;
-    /* Sits just below the sticky progress bar (its padding-top + track + padding-bottom). */
-    top: calc(8px + clamp(26px, 3vw, 34px) + var(--gap));
+    top: var(--progress-bar-height);
     z-index: 1;
     flex: none;
     align-self: stretch;
@@ -1958,9 +1960,9 @@ a {
   .cs-screens-sticky {
     flex: none;
     margin-left: 0;
-    top: 0;
+    top: var(--progress-bar-height);
     z-index: 2;
-    padding: 8px 0;
+    padding: 16px 0;
     background: #F5F1E8;
   }
 
