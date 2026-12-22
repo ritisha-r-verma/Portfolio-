@@ -1,0 +1,287 @@
+/*
+ * Inked table at the side of the screen. Sits on top of trifold.css.
+ * .stage.on-table  = brochure lying on the table
+ * without on-table = brochure picked up, facing the reader
+ *
+ * The drawing is art/table.svg. --s is one unit of the drawing on screen, so the
+ * brochure is placed and sized in the drawing's own units and stays put on the table.
+ */
+:root {
+    --page: #fff;           /* the white parts of the drawing are the same colour */
+    --right: 12vw;          /* gap between the drawing and the edge of the screen */
+    --bottom: 2vh;
+    --bottom: 2dvh;
+    --s: min(0.075vw, 0.093vh);  /* size: half the width, 90% of the height at most */
+    --s: min(0.075vw, 0.093dvh);
+
+    --tilt: 61.3deg;          /* how far the table top leans away from you */
+    --turn: 24deg;          /* how the brochure is angled; 32.7deg is straight on the table */
+    --brochure-x: 308;      /* where the middle of the brochure sits in the drawing */
+    --brochure-y: 450;
+    --brochure-w: 70;      /* one panel's width in the drawing; table.js turns this into --table-scale */
+    --table-scale: 0.5;
+    --ajar: 7deg;           /* how far the cover lifts, showing the sheets inside; 0deg is shut */
+    --scene-w: 670;         /* the size draw_table.py prints */
+    --scene-h: 971;
+
+    --depth: perspective(calc(905 * var(--s)));
+    --lift-time: 900ms;
+    --lift-ease: cubic-bezier(0.3, 0.75, 0.2, 1);
+    /* A little smaller than the original, to leave room for "Put it back". */
+    --panel-w: min(600px, 30vw, calc(84vh / var(--panel-ratio)));
+    --panel-w: min(600px, 30vw, calc(84dvh / var(--panel-ratio)));
+}
+
+/* Phones and other upright screens: as wide as the screen. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    :root {
+        --right: 1vw;
+        --s: min(0.146vw, 0.09vh);
+        --s: min(0.146vw, 0.09dvh);
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --panel-w: min(88vw, calc(82vh / var(--panel-ratio)));
+        --panel-w: min(88vw, calc(82dvh / var(--panel-ratio)));
+    }
+}
+
+body {
+    background: var(--page);
+}
+
+/* From the middle of the screen to the brochure's place on the table. */
+.stage {
+    --to-table: translate(
+        calc(50vw - var(--right) - (var(--scene-w) - var(--brochure-x)) * var(--s)),
+        calc(50vh - var(--bottom) - (var(--scene-h) - var(--brochure-y)) * var(--s)));
+    --to-table: translate(
+        calc(50vw - var(--right) - (var(--scene-w) - var(--brochure-x)) * var(--s)),
+        calc(50dvh - var(--bottom) - (var(--scene-h) - var(--brochure-y)) * var(--s)));
+}
+
+/* ---------- The table ---------- */
+
+.scene {
+    position: absolute;
+    right: var(--right);
+    bottom: var(--bottom);
+    width: calc(var(--scene-w) * var(--s));
+    height: calc(var(--scene-h) * var(--s));
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Fades the table back once the brochure is picked up. */
+.scene-dim {
+    position: absolute;
+    inset: 0;
+    background: var(--page);
+    opacity: 0.85;
+    transition: opacity var(--lift-time) ease;
+}
+
+.on-table .scene-dim {
+    opacity: 0;
+}
+
+/* On the table, only the brochure's cover (.pick-up) takes clicks, so anything you
+   add to the empty side of the page stays clickable. */
+.on-table :is(.scene-dim, .lift, .lift *) {
+    pointer-events: none;
+}
+
+.on-table .lift .pick-up {
+    pointer-events: auto;
+}
+
+/* ---------- The brochure ---------- */
+
+.lift {
+    position: relative;
+    flex: none;
+    transform: translate(0px, 0px) var(--depth) rotateX(0deg) rotateZ(0deg) translateZ(0px) scale3d(1, 1, 1);
+    transition: transform var(--lift-time) var(--lift-ease);
+}
+
+.on-table .lift {
+    transform: var(--to-table) var(--depth) rotateX(var(--tilt)) rotateZ(var(--turn)) translateZ(0px) scale3d(var(--table-scale), var(--table-scale), var(--table-scale));
+}
+
+/* Until table.js has sized the brochure, so it doesn't grow as the page opens. */
+.stage:not(.ready) *,
+.stage:not(.ready) .lift::before {
+    transition: none !important;
+}
+
+/* Rises slightly when you point at it. */
+.on-table .lift:has(.pick-up:hover),
+.on-table .lift:has(.pick-up:focus-visible) {
+    transform: var(--to-table) var(--depth) rotateX(var(--tilt)) rotateZ(var(--turn)) translateZ(34px) scale3d(var(--table-scale), var(--table-scale), var(--table-scale));
+    transition-duration: 350ms;
+}
+
+/* ---------- Folded on the table ----------
+   .in-3d   = the folds are real 3D: on the table, and while moving to or from it
+   .resting = lying still, laid out at about the size it is seen, so the print stays clean */
+
+.stage.resting {
+    --panel-w: calc(var(--brochure-w) * var(--s) * 1.1);
+    --u: calc(var(--panel-w) / 260);
+}
+
+.in-3d :is(.lift, .pan, #book, .page) {
+    transform-style: preserve-3d;
+}
+
+.in-3d .page {
+    pointer-events: none;
+}
+
+.in-3d .page>section {
+    visibility: visible;
+    backface-visibility: hidden;
+    transition: filter var(--lift-time) ease, border-radius var(--lift-time) ease;
+}
+
+.in-3d :is(#book, .page) {
+    transition: transform var(--lift-time) var(--lift-ease);
+}
+
+.on-table #p1 {
+    transform: rotateY(calc(var(--ajar) * -1));
+}
+
+/* The sheets lie on top of each other. */
+.in-3d #p2 {
+    transform: translateZ(calc(var(--panel-w) * 0.012));
+}
+
+.in-3d #p1>.front {
+    transform: translateZ(calc(var(--panel-w) * 0.024));
+}
+
+/* Soft paper edges: a thin grey line and slightly rounded corners. */
+.on-table .page>section {
+    border-radius: calc(var(--panel-w) * 0.025);
+    box-shadow:
+        inset 0 0 0 calc(1px / var(--table-scale)) rgb(60 50 40 / 0.28),
+        0 0 0 calc(4px / var(--table-scale)) rgb(60 50 40 / 0.01); /* invisible rim, keeps tilted edges smooth */
+}
+
+/* The sheets inside are in the cover's shade. */
+.on-table #p2>.front {
+    filter: brightness(0.86);
+}
+
+.on-table #p3>.front {
+    filter: brightness(0.76);
+}
+
+/* Soft shadow on the table. */
+.lift::before,
+.pick-up {
+    position: absolute;
+    top: 0;
+    left: var(--panel-w);
+    width: var(--panel-w);
+    height: 100%;
+}
+
+.lift::before {
+    content: "";
+    border-radius: calc(var(--panel-w) * 0.05);
+    background: #23254f;
+    filter: blur(calc(var(--panel-w) * 0.045));
+    transform: translate(calc(var(--panel-w) * 0.05), calc(var(--panel-w) * 0.05));
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.on-table .lift::before {
+    opacity: 0.55;
+    transition-delay: calc(var(--lift-time) - 350ms);
+}
+
+/* Covers the brochure, so one click anywhere on it picks it up. */
+.pick-up {
+    z-index: 20;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform: translateZ(calc(var(--panel-w) * 0.06));
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+
+.on-table .pick-up {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 250ms ease calc(var(--lift-time) - 350ms), visibility 0s;
+}
+
+/* Keeps the pointer "on" the brochure while it rises, so it doesn't jitter. */
+.pick-up:hover::after {
+    content: "";
+    position: absolute;
+    inset: -40px;
+}
+
+.pick-up:focus-visible {
+    outline: calc(3px / var(--table-scale)) solid var(--teal);
+    outline-offset: calc(5px / var(--table-scale));
+}
+
+/* ---------- "Put it back" ---------- */
+
+.put-back {
+    position: absolute;
+    z-index: 30;
+    margin: 0;
+    border-radius: 999px;
+    font: 600 15px/1 "Montserrat", "Segoe UI", sans-serif;
+    white-space: nowrap;
+    transition: opacity 300ms ease, visibility 0s linear 300ms;
+}
+
+.put-back {
+    left: 50%;
+    top: 4vh;
+    top: 4dvh;
+    height: 38px;
+    padding: 0 18px;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+}
+
+.put-back:hover {
+    background: #333;
+}
+
+.put-back:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.on-table .put-back {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.stage:not(.on-table) .put-back {
+    transition: opacity 300ms ease 500ms, visibility 0s linear 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --lift-time: 1ms;
+        --flip-duration: 1ms;
+    }
+}

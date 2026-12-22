@@ -1,0 +1,643 @@
+/*
+ * Responsive trifold.
+ * Every size comes from --panel-w (one panel's width), so the brochure is laid
+ * out at its real size instead of being shrunk with transform: scale().
+ * Each panel is 260 x 608 design units, and --u is one unit on screen. Text,
+ * spacing and drawings are all sized in --u, so they scale together and stay
+ * sharp at any size.
+ */
+:root {
+    --flip-duration: 400ms;
+    --panel-ratio: 2.34;
+    --u: calc(var(--panel-w) / 260);
+    --paper: #e5e3d9;
+    --orange: #e65f2d;
+    --teal: #54afc3;
+    --ink: #111;
+    /* Desktop: all three panels fit side by side, and the full height fits. */
+    --panel-w: min(600px, 30vw, calc(88vh / var(--panel-ratio)));
+    --panel-w: min(600px, 30vw, calc(88dvh / var(--panel-ratio)));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    background: #eeeae4;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+}
+
+.pan {
+    transition: transform ease-in-out var(--flip-duration);
+}
+
+#book {
+    user-select: none;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    flex: none;
+    width: calc(var(--panel-w) * 3);
+    height: calc(var(--panel-w) * var(--panel-ratio));
+    transition: transform ease-in-out var(--flip-duration);
+}
+
+#book.flipped {
+    transform: rotateY(180deg);
+}
+
+.page {
+    position: relative;
+    flex: none;
+    width: var(--panel-w);
+    height: 100%;
+    cursor: pointer;
+    transition: transform ease-in-out var(--flip-duration);
+    z-index: 1;
+}
+
+/* Closed, the two outer flaps sit on top of the middle panel. */
+#p1 {
+    transform-origin: left;
+    left: var(--panel-w);
+}
+
+#p2 {
+    transform-origin: right;
+    left: calc(var(--panel-w) * -1);
+}
+
+#p3 {
+    z-index: 0;
+}
+
+.top {
+    z-index: 2;
+}
+
+.page>section {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    /* The side facing away is hidden halfway through the flip. */
+    transition: z-index linear 0s, visibility linear 0s;
+    transition-delay: calc(var(--flip-duration) / 2);
+}
+
+.front {
+    z-index: 10;
+    visibility: visible;
+}
+
+.back {
+    z-index: 9;
+    visibility: hidden;
+    transform: rotateY(180deg);
+}
+
+.page.flipped,
+#book.flipped .page {
+    transform: rotateY(180deg);
+}
+
+#book.flipped .back {
+    z-index: 9;
+    visibility: hidden;
+}
+
+#book.flipped .front {
+    z-index: 10;
+    visibility: visible;
+}
+
+.page.flipped>.back {
+    z-index: 10;
+    visibility: visible;
+}
+
+.page.flipped>.front {
+    z-index: 9;
+    visibility: hidden;
+}
+
+#book.flipped #p3 {
+    transform: rotateY(0deg);
+}
+
+#book.flipped #p3>.back {
+    z-index: 10;
+    visibility: visible;
+}
+
+#book.flipped #p3>.front {
+    z-index: 9;
+    visibility: hidden;
+}
+
+/* ---------- Panel content ---------- */
+
+.page>section {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: calc(11.4 * var(--u));
+    line-height: 1.25;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+.page :is(h1, h2, h3, p, ul, blockquote) {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.page ul {
+    list-style: none;
+}
+
+.page img,
+.page svg {
+    display: block;
+    pointer-events: none;
+}
+
+.orange {
+    color: var(--orange);
+}
+
+.teal {
+    color: var(--teal);
+}
+
+.page .band {
+    width: calc(246 * var(--u));
+    height: calc(28 * var(--u));
+    padding-left: calc(16 * var(--u));
+    background: var(--orange);
+    color: var(--paper);
+    font: 700 calc(15.5 * var(--u)) / calc(28 * var(--u)) "Bricolage Grotesque", "Montserrat", sans-serif;
+    white-space: nowrap;
+}
+
+/* Running text on the three panels with orange bands */
+:is(.problem, .research, .proposal)>p {
+    margin: 0 calc(8 * var(--u)) 0 calc(15 * var(--u));
+}
+
+:is(.problem, .research, .proposal)>.band+p {
+    margin-top: calc(12 * var(--u));
+}
+
+/* Front cover + back cover share one drawing that runs across the fold. */
+.crowd {
+    position: absolute;
+    top: calc(131 * var(--u));
+    left: calc(1 * var(--u));
+    width: calc(518.5 * var(--u));
+    max-width: none;
+}
+
+.cover .crowd {
+    left: calc(-259 * var(--u));
+}
+
+.strip {
+    position: absolute;
+    top: calc(437 * var(--u));
+    left: 0;
+    right: 0;
+    height: calc(60 * var(--u));
+    background: var(--orange);
+    color: var(--paper);
+    font-weight: 600;
+    text-align: right;
+}
+
+.cover {
+    text-align: center;
+}
+
+.page .cover h1 {
+    padding-top: calc(59 * var(--u));
+    color: var(--teal);
+    font: 700 calc(27.5 * var(--u)) / calc(34 * var(--u)) "Bricolage Grotesque", "Montserrat", sans-serif;
+    white-space: nowrap;
+}
+
+.page .cover .tagline {
+    font: 400 calc(11.1 * var(--u)) / calc(14 * var(--u)) "Bricolage Grotesque", "Montserrat", sans-serif;
+    white-space: nowrap;
+}
+
+.page .cover .strip {
+    padding: calc(9 * var(--u)) calc(37 * var(--u)) 0 calc(45 * var(--u));
+    font-weight: 600;
+}
+
+.cover .summary {
+    position: absolute;
+    top: calc(511 * var(--u));
+    right: calc(37 * var(--u));
+    width: calc(216 * var(--u));
+    text-align: right;
+}
+
+.page .more h2 {
+    padding: calc(23 * var(--u)) 0 0 calc(21 * var(--u));
+    width: calc(190 * var(--u));
+    color: var(--orange);
+    font-size: calc(16.7 * var(--u));
+    font-weight: 700;
+}
+
+.page .more .lead {
+    margin: calc(11 * var(--u)) 0 0 calc(21 * var(--u));
+    width: calc(212 * var(--u));
+    font: 500 calc(11.3 * var(--u)) / calc(13.8 * var(--u)) "Bricolage Grotesque", "Montserrat", sans-serif;
+}
+
+.more .strip {
+    left: calc(8 * var(--u));
+    padding: calc(7 * var(--u)) calc(23 * var(--u)) 0 calc(40 * var(--u));
+}
+
+#case-study-link {
+    display: inline-block;
+    /* Padding makes the link easier to tap without moving the text. */
+    padding: calc(4 * var(--u)) calc(23 * var(--u)) calc(7 * var(--u)) calc(20 * var(--u));
+    margin-right: calc(-23 * var(--u));
+    color: inherit;
+    text-underline-offset: 0.15em;
+}
+
+/* Inside, left */
+.problem .band,
+.proposal .band:first-child {
+    margin-top: calc(15 * var(--u));
+}
+
+.problem blockquote {
+    position: relative;
+    width: calc(207 * var(--u));
+    height: calc(127 * var(--u));
+    margin: calc(19 * var(--u)) 0 calc(18 * var(--u)) calc(15 * var(--u));
+}
+
+.problem blockquote svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.page .problem blockquote p {
+    position: absolute;
+    top: calc(31 * var(--u));
+    left: calc(26 * var(--u));
+    width: calc(166 * var(--u));
+    color: var(--orange);
+    font: 700 calc(12.6 * var(--u)) / calc(15.2 * var(--u)) "Bricolage Grotesque", "Montserrat", sans-serif;
+}
+
+.street {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+/* Inside, middle */
+.page .solutions .intro {
+    margin: calc(27 * var(--u)) 0 0 calc(13 * var(--u));
+    width: calc(238 * var(--u));
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.card {
+    position: absolute;
+    top: calc(93 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(210 * var(--u));
+    height: calc(217 * var(--u));
+    padding: calc(27 * var(--u)) 0 0 calc(22 * var(--u));
+}
+
+.card>* {
+    position: relative;
+}
+
+.page .card-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #f3fffe;
+}
+
+.card ul {
+    margin-top: calc(7 * var(--u));
+}
+
+.card li {
+    position: relative;
+    margin-bottom: 1.25em;
+    padding: 0 calc(16 * var(--u)) 0 calc(25 * var(--u));
+}
+
+.card li::before {
+    content: "•";
+    position: absolute;
+    left: calc(14 * var(--u));
+    font-size: 0.8em;
+}
+
+.page .headphones {
+    position: absolute;
+    top: calc(45 * var(--u));
+    left: calc(-13 * var(--u));
+    width: calc(49 * var(--u));
+}
+
+.page .spinner {
+    position: absolute;
+    top: calc(112 * var(--u));
+    left: calc(171 * var(--u));
+    width: calc(41 * var(--u));
+}
+
+.reactive {
+    position: absolute;
+    top: calc(325 * var(--u));
+    left: calc(90 * var(--u));
+    width: calc(142 * var(--u));
+    font-weight: 500;
+}
+
+.teal-box {
+    position: absolute;
+    top: calc(391 * var(--u));
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: calc(33 * var(--u)) calc(8 * var(--u)) 0 calc(26 * var(--u));
+    background: var(--teal);
+    font-size: calc(15.2 * var(--u));
+    font-weight: 500;
+}
+
+.teal-box strong {
+    color: var(--paper);
+    font-weight: 700;
+}
+
+.sunflower {
+    position: absolute;
+    top: calc(-51.5 * var(--u));
+    left: calc(7.5 * var(--u));
+    width: calc(75 * var(--u));
+    border: calc(3.75 * var(--u)) solid #fff;
+    border-radius: 50%;
+}
+
+/* Inside, right */
+.proposal .band:not(:first-child) {
+    margin-top: calc(13 * var(--u));
+}
+
+.devices {
+    position: relative;
+    height: calc(219 * var(--u));
+    margin-top: calc(12 * var(--u));
+}
+
+.device {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.device img {
+    width: 100%;
+    border-radius: inherit;
+}
+
+/* Small "expand" badge, so it's clear the mockups open larger. */
+.device::after {
+    content: "";
+    position: absolute;
+    right: calc(4 * var(--u));
+    bottom: calc(4 * var(--u));
+    width: calc(17 * var(--u));
+    height: calc(17 * var(--u));
+    border-radius: 50%;
+    background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6'/%3E%3C/svg%3E") center / 68% no-repeat;
+    transition: transform 150ms ease;
+}
+
+.device:hover::after {
+    transform: scale(1.15);
+}
+
+.device:focus-visible,
+.lightbox-close:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.phone {
+    left: calc(15 * var(--u));
+    width: calc(108 * var(--u));
+}
+
+.watch {
+    top: calc(14 * var(--u));
+    left: calc(144 * var(--u));
+    width: calc(89 * var(--u));
+}
+
+.glasses {
+    top: calc(132 * var(--u));
+    left: calc(131 * var(--u));
+    width: calc(115 * var(--u));
+    border-radius: calc(8 * var(--u));
+}
+
+.page .interfaces {
+    margin: calc(8 * var(--u)) calc(10 * var(--u)) 0 calc(15 * var(--u));
+}
+
+.interfaces li+li {
+    margin-top: calc(3 * var(--u));
+}
+
+/* Inside flap */
+.paths {
+    width: 100%;
+    height: calc(88 * var(--u));
+    object-fit: cover;
+}
+
+.research .band:not(:first-of-type) {
+    margin-top: calc(13 * var(--u));
+}
+
+/* ---------- Enlarged mockups ---------- */
+
+.lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(20, 20, 20, 0.95);
+    color: #fff;
+    cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+    background: none;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: lightbox-in 200ms ease-out;
+}
+
+@keyframes lightbox-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.lightbox figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+}
+
+.lightbox img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(90vw, 1100px);
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
+    border-radius: 12px;
+    cursor: default;
+}
+
+.lightbox figcaption {
+    max-width: min(88vw, 560px);
+    font: 500 16px/1.4 "Montserrat", "Segoe UI", sans-serif;
+    text-align: center;
+    cursor: default;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    padding: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    cursor: pointer;
+}
+
+.lightbox-close svg {
+    display: block;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* Desktop never needs the panel dots. */
+.dots {
+    display: none;
+}
+
+/*
+ * Mobile: three panels side by side would be tiny, so each panel is shown
+ * close to full screen. Once the brochure is open, the view slides to the
+ * panel that just opened; swipe or tap the dots to move between panels.
+ */
+@media (max-width: 760px) {
+    :root {
+        --panel-w: min(88vw, calc(84vh / var(--panel-ratio)));
+        --panel-w: min(88vw, calc(84dvh / var(--panel-ratio)));
+    }
+
+    .pan {
+        transform: translateX(calc(var(--view, 0) * -1 * var(--panel-w)));
+    }
+
+    .dots {
+        position: absolute;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 10px;
+    }
+
+    .stage.open .dots {
+        display: flex;
+    }
+
+    .dots button {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+    }
+
+    .dots button[hidden] {
+        display: none;
+    }
+
+    .dots button.active {
+        background: rgba(0, 0, 0, 0.65);
+    }
+}

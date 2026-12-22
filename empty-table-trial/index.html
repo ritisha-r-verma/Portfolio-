@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>The Sensory Loop: TL;DR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="trifold.css?v=1">
+    <link rel="stylesheet" href="table.css?v=45">
+</head>
+
+<body>
+
+    <main class="stage on-table in-3d resting">
+        <img class="scene" src="art/table.svg?v=42" alt="Ink drawing of an empty table with a folding chair and two empty shelves above it">
+        <div class="scene-dim" aria-hidden="true"></div>
+
+        <!-- .lift moves the whole brochure between the table and the reader -->
+        <div class="lift">
+        <div class="pan">
+            <div id="book">
+
+                <div class="page top" id="p1">
+
+                    <!-- FRONT COVER -->
+                    <section class="front cover" id="p1-front">
+                        <h1>The Sensory Loop</h1>
+                        <p class="tagline">Know what to expect. Choose how to navigate.</p>
+                        <img class="crowd" src="art/crowd.webp" alt="Line drawing of a crowd of people with blank faces">
+                        <p class="strip">What if you could preview noise, lighting and crowding before entering a space?</p>
+                        <p class="summary">A research-led concept exploring how sensory information could help people anticipate their surroundings and make choices that suit them.</p>
+                    </section>
+
+                    <!-- INSIDE, LEFT -->
+                    <section class="back problem" id="p1-back">
+                        <h2 class="band">The Problem</h2>
+                        <p>Public spaces like cafes, libraries, and transport hubs often overflow with unpredictable sensory input. For neurodivergent people, particularly those with ADHD or autism, this <strong class="orange">overload isn’t just discomfort; it’s a barrier to participation.</strong></p>
+                        <blockquote>
+                            <svg viewBox="0 0 207 127" aria-hidden="true">
+                                <path d="M34 4 C48 1 60 3 138 2.500 C176 3 204 28 205 56 C205 80 190 94 178 101 C168 106 173 112 166 119 C158 127 148 120 142 119 L54 119 C28 119 14 102 8 90 C-1 68 1 44 9 28 C15 14 24 7 38 4" />
+                            </svg>
+                            <p>“Loud overlapping noises, chatter, and echoing rooms make me leave even when I want to stay.”</p>
+                        </blockquote>
+                        <p>Public spaces often meet physical accessibility standards, yet they rarely account for neurodivergent needs. For many people with autism or ADHD, everyday noise, crowds, and visual clutter can turn otherwise inclusive environments into sources of stress.</p>
+                        <img class="street" src="art/street.webp" alt="Line drawing of a busy public square with ramps, steps and people">
+                    </section>
+                </div>
+
+                <div class="page" id="p3">
+
+                    <!-- INSIDE, MIDDLE -->
+                    <section class="front solutions" id="p3-front">
+                        <p class="intro">Existing solutions to sensory overload mainly focus on individual coping, not on adapting environments.</p>
+
+                        <div class="card">
+                            <svg class="card-shape" viewBox="0 0 209 217" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M24 0 H192 C201 0 206 8 204 16 C201 25 199 30 202 37 C205 45 208 47 208 56 C208 72 201 82 201 94 C201 106 208 118 208 130 V196 C208 206 199 212 190 210 C180 206 176 208 170 211 L160 215 Q156 217 152 215 L116 208 Q108 206 100 208 L72 216 Q68 217 64 215 L38 208 C30 206 27 209 22 208 C14 207 11 200 13 192 C17 180 17 178 12 170 L2 156 Q-1 151 2 146 L14 124 Q16 119 14 113 L3 93 Q1 89 3 84 C7 74 7 66 3 54 L0 44 C-1 36 3 32 10 31 C15 30 17 27 15 21 C9 10 15 0 24 0 Z" />
+                            </svg>
+                            <h3>Common supports include:</h3>
+                            <ul>
+                                <li>Noise-Cancelling headphones</li>
+                                <li>Personal Sensory Kits (earplugs, fidget tools, tinted glasses)</li>
+                                <li>Quiet Rooms and “Sensory Hours” in stores or airports.</li>
+                            </ul>
+                            <svg class="headphones" viewBox="0 0 98 78" aria-hidden="true">
+                                <path d="M14 42 L13 54 M84 42 L85 54" stroke="#6f7f92" stroke-width="3" />
+                                <path d="M14 28 C28 -2 70 -2 84 28" fill="none" stroke="#73bbec" stroke-width="9" stroke-linecap="round" />
+                                <path d="M9 38 C10 22 20 14 24 12 L29 20 C20 27 19 31 17 36 C15 41 9 41 9 38 Z M89 38 C88 22 78 14 74 12 L69 20 C78 27 79 31 81 36 C83 41 89 41 89 38 Z" fill="#73bbec" />
+                                <path d="M15 41 H19 Q21 41 22 45 L25 71 Q25 77 20 77 H15 Z M83 41 H79 Q77 41 76 45 L73 71 Q73 77 78 77 H83 Z" fill="#73bbec" />
+                                <path d="M16 41 C4 41 0 50 0 60 C0 71 6 77 14 77 C18 77 18 73 17 68 C15 58 16 50 16 41 Z M82 41 C94 41 98 50 98 60 C98 71 92 77 84 77 C80 77 80 73 81 68 C83 58 82 50 82 41 Z" fill="#4a8ab0" />
+                            </svg>
+                            <svg class="spinner" viewBox="0 0 82 86" aria-hidden="true">
+                                <path d="M42 30 L50 10 C54 2 63 -2 71 2 C80 6 82 16 77 24 L62 44 Z" fill="#33718a" />
+                                <path d="M60 44 L79 20 C80 10 76 22 72 26 L54 38 Z" fill="#4a9cc4" />
+                                <path d="M42 26 L18 24 C8 23 0 30 0 39 C0 48 8 55 18 54 L42 52 Z" fill="#f07f27" />
+                                <path d="M40 50 L45 70 C47 81 56 86 64 83 C74 80 77 70 73 62 L60 42 Z" fill="#f8cd09" />
+                                <g fill="#fff" stroke-width="3.500">
+                                    <circle cx="63" cy="17" r="7" stroke="#235568" />
+                                    <circle cx="18" cy="39" r="7" stroke="#b5520f" />
+                                    <circle cx="59" cy="67" r="7" stroke="#bd9005" />
+                                </g>
+                                <circle cx="47" cy="40" r="11.500" fill="#4fb0b5" stroke="#7ccfd2" stroke-width="2" />
+                            </svg>
+                        </div>
+
+                        <p class="reactive">While these tools bring relief they remain reactive, helping only after distress begins.</p>
+
+                        <div class="teal-box">
+                            <img class="sunflower" src="art/sunflower.webp" alt="Sunflower, the symbol for hidden disabilities">
+                            <p>The <strong>existing solutions often isolate neurodivergent individuals</strong> from their surroundings. True inclusion means creating spaces that adapt with people, helping them feel comfortable and part of the environment rather than isolated from it.</p>
+                        </div>
+                    </section>
+
+                    <!-- BACK COVER -->
+                    <section class="back more" id="p3-back">
+                        <h2>There’s more behind this idea.</h2>
+                        <p class="lead">From listening to people’s experiences to exploring what public spaces could communicate.</p>
+                        <img class="crowd" src="art/crowd.webp" alt="">
+                        <div class="strip">
+                            <p>Click the link below to read the complete case study.</p>
+                            <a id="case-study-link" href="../case-study-01.html">The Sensory Loop</a>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="page" id="p2">
+
+                    <!-- INSIDE FLAP -->
+                    <section class="front research" id="p2-front">
+                        <img class="paths" src="art/paths.webp" alt="Line drawing of people moving along winding paths">
+                        <h2 class="band">From Research to Direction</h2>
+                        <p>People were already planning ahead: carrying earplugs, visiting at quieter times and working out where they could step away. Even with that preparation, it was hard to know what to expect.</p>
+                        <p>This shaped four design principles: <strong class="teal">awareness, predictability, recovery and choice.</strong> The Sensory Loop explores one part of that brief: giving people information early enough to act on it.</p>
+                        <h2 class="band">Why It Matters</h2>
+                        <p>Knowing a route’s distance does not tell us what it might feel like to travel through it.</p>
+                        <p>Information about noise, lighting and crowding could give people more context when deciding where to go, when to visit or which route to take.</p>
+                        <p>The proposal supports those decisions without assuming that one environment feels comfortable for everyone.</p>
+                        <h2 class="band">Looking Ahead</h2>
+                        <p>I’d like to explore this in one indoor venue. If you’d like to collaborate, share your perspective or offer a space to try it out, let’s have a chat.</p>
+                    </section>
+
+                    <!-- INSIDE, RIGHT -->
+                    <section class="back proposal" id="p2-back">
+                        <h2 class="band">The Proposal</h2>
+                        <p><strong class="teal">The Sensory Loop</strong> proposes a shared information layer that makes sensory conditions easier to understand before and during a journey.</p>
+                        <p>It would bring together sensor readings, typical patterns and venue-provided information about <strong class="orange">noise, lighting and crowding</strong>, showing where the information comes from and when it was updated.</p>
+                        <h2 class="band">One Layer, Multiple Interfaces</h2>
+                        <div class="devices">
+                            <button type="button" class="device phone" aria-label="Enlarge the phone map" data-large="art/phone-large.webp" data-width="1000" data-height="2026" data-caption="Maps: preview sensory conditions and compare routes alongside journey times.">
+                                <img src="art/phone.webp" alt="Phone map comparing two routes by sensory conditions">
+                            </button>
+                            <button type="button" class="device watch" aria-label="Enlarge the smartwatch alert" data-large="art/watch-large.webp" data-width="1200" data-height="1407" data-caption="A smartwatch: receive optional notices about changing conditions ahead.">
+                                <img src="art/watch.webp" alt="Smartwatch alert: crowding ahead">
+                            </button>
+                            <button type="button" class="device glasses" aria-label="Enlarge the smart glasses view" data-large="art/glasses-large.webp" data-width="2000" data-height="1300" data-caption="Smart glasses: see translucent sensory highlights along visible paths.">
+                                <img src="art/glasses.webp" alt="Street seen through smart glasses with a highlighted path">
+                            </button>
+                        </div>
+                        <ul class="interfaces">
+                            <li><strong>Maps:</strong> Preview sensory conditions and compare routes alongside journey times.</li>
+                            <li><strong>A smartwatch:</strong> Receive optional notices about changing conditions ahead.</li>
+                            <li><strong>Smart glasses:</strong> See translucent sensory highlights along visible paths.</li>
+                        </ul>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+
+        <button type="button" class="pick-up" aria-label="Pick up The Sensory Loop brochure"></button>
+        </div>
+
+        <button type="button" class="put-back">Put it back</button>
+
+        <!-- Mobile only: shows which panel you're looking at once the brochure is open -->
+        <nav class="dots" aria-label="Brochure panels">
+            <button type="button" data-col="-1" aria-label="Left panel"></button>
+            <button type="button" data-col="0" aria-label="Middle panel"></button>
+            <button type="button" data-col="1" aria-label="Right panel"></button>
+        </nav>
+    </main>
+
+    <!-- Enlarged view of the phone, watch and glasses -->
+    <dialog class="lightbox" aria-labelledby="lightbox-caption">
+        <button type="button" class="lightbox-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" /></svg>
+        </button>
+        <figure>
+            <img alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </dialog>
+
+    <script src="trifold.js?v=1"></script>
+    <script src="table.js?v=30"></script>
+</body>
+
+</html>
