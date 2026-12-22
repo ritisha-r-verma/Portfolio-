@@ -24,6 +24,9 @@
     --scene-w: 670;         /* the size draw_table.py prints */
     --scene-h: 971;
 
+    --logo-h: clamp(28px, 4.4vh, 44px);
+    --logo-gap: clamp(12px, 2vh, 20px);
+
     --depth: perspective(calc(905 * var(--s)));
     --lift-time: 900ms;
     --lift-ease: cubic-bezier(0.3, 0.75, 0.2, 1);
@@ -36,6 +39,7 @@
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
     :root {
         --right: 1vw;
+        --bottom: calc(var(--logo-gap) * 2 + var(--logo-h)); /* keeps the chair clear of the logo */
         --s: min(0.146vw, 0.09vh);
         --s: min(0.146vw, 0.09dvh);
     }
@@ -95,6 +99,17 @@ body {
 
 .on-table .lift .pick-up {
     pointer-events: auto;
+}
+
+/* The logo, bottom left. Stays visible behind the brochure once it is picked up. */
+.logo {
+    position: absolute;
+    left: var(--logo-gap);
+    bottom: var(--logo-gap);
+    height: var(--logo-h);
+    width: auto;
+    user-select: none;
+    pointer-events: none;
 }
 
 /* ---------- The brochure ---------- */
