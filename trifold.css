@@ -299,7 +299,7 @@ body {
     left: calc(21 * var(--u));
     right: calc(23 * var(--u));
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     gap: calc(10 * var(--u));
     text-align: left;
     cursor: default;
@@ -312,6 +312,7 @@ body {
     position: relative;
     width: calc(30 * var(--u));
     height: calc(30 * var(--u));
+    margin-bottom: calc(-2 * var(--u)); /* centres it on the lines, which are 26 tall */
     padding: 0;
     border: 0;
     border-radius: 50%;
