@@ -216,7 +216,7 @@ body {
 .lift::before {
     content: "";
     border-radius: calc(var(--panel-w) * 0.05);
-    background: #23254f;
+    background: #111;
     filter: blur(calc(var(--panel-w) * 0.045));
     transform: translate(calc(var(--panel-w) * 0.03), calc(var(--panel-w) * 0.03));
     opacity: 0;
