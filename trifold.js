@@ -110,7 +110,7 @@ function showVoice() {
     const now = voiceAudio.currentTime;
     voiceSeek.max = length;
     voiceSeek.value = now;
-    voiceSeek.style.setProperty("--done", `${(now / length) * 100}%`);
+    voice.style.setProperty("--done", `${(now / length) * 100}%`);
     voiceSeek.setAttribute("aria-valuetext", `${clock(now)} of ${clock(Math.round(length))}`);
     voiceTime.textContent = now > 0 ? `${clock(now)} / ${clock(Math.round(length))}` : clock(Math.round(length));
     voice.classList.toggle("playing", !voiceAudio.paused);

@@ -309,8 +309,9 @@ body {
     flex: none;
     display: grid;
     place-items: center;
-    width: calc(40 * var(--u));
-    height: calc(40 * var(--u));
+    position: relative;
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -318,13 +319,20 @@ body {
     cursor: pointer;
 }
 
+/* A larger area to tap than the button itself. */
+.voice-play::after {
+    content: "";
+    position: absolute;
+    inset: calc(-7 * var(--u)) calc(-5 * var(--u));
+}
+
 .voice-play:hover {
     background: #cf4f20;
 }
 
 .voice-play svg {
-    width: calc(24 * var(--u));
-    height: calc(24 * var(--u));
+    width: calc(17 * var(--u));
+    height: calc(17 * var(--u));
     fill: var(--paper);
 }
 
@@ -348,61 +356,71 @@ body {
 }
 
 .page .voice .voice-caption {
-    font-size: calc(10.5 * var(--u));
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: calc(5 * var(--u));
+    font-size: calc(11.3 * var(--u));
     line-height: calc(14 * var(--u));
     font-weight: 700;
     white-space: nowrap;
 }
 
-.page .voice .voice-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: calc(9 * var(--u));
-    line-height: calc(11 * var(--u));
-    font-weight: 500;
-}
-
 .voice-time {
+    font-size: calc(9 * var(--u));
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
 
+.voice-wave {
+    position: relative;
+    height: calc(26 * var(--u));
+}
+
+/* Orange up to the current point, seen through the shape of the lines. */
+.voice-bars {
+    height: 100%;
+    background: linear-gradient(to right, var(--orange) var(--done, 0%), #8a8676 var(--done, 0%));
+    -webkit-mask: url("art/voice-bars.svg?v=1") center / 100% 100% no-repeat;
+    mask: url("art/voice-bars.svg?v=1") center / 100% 100% no-repeat;
+}
+
 .voice-seek {
-    --done: 0%;
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: calc(18 * var(--u));
+    height: 100%;
     margin: 0;
     appearance: none;
     -webkit-appearance: none;
-    /* The line: orange up to the current point. */
-    background: linear-gradient(to right, var(--orange) var(--done), #b9b6aa var(--done)) center / 100% calc(3 * var(--u)) no-repeat;
+    background: none;
     cursor: pointer;
     touch-action: none;
 }
 
 .voice-seek::-webkit-slider-runnable-track {
+    height: 100%;
     background: none;
 }
 
 .voice-seek::-moz-range-track {
+    height: 100%;
     background: none;
 }
 
+/* Hidden and very thin, so a click lands exactly on the line under the pointer. */
 .voice-seek::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: calc(11 * var(--u));
-    height: calc(11 * var(--u));
-    border: 0;
-    border-radius: 50%;
-    background: var(--orange);
+    width: 1px;
+    height: 100%;
+    opacity: 0;
 }
 
 .voice-seek::-moz-range-thumb {
-    width: calc(11 * var(--u));
-    height: calc(11 * var(--u));
+    width: 1px;
+    height: 100%;
     border: 0;
-    border-radius: 50%;
-    background: var(--orange);
+    opacity: 0;
 }
 
 .voice-play:focus-visible,
