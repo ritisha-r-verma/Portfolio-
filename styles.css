@@ -479,16 +479,12 @@ a {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  width: clamp(38px, 4.2vw, 48px);
   height: clamp(26px, 3vw, 34px);
-  padding: 0 14px 0 10px;
   border-radius: 999px;
   background: var(--white);
   color: var(--black);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
   transition: background-color 0.15s ease;
 }
 
@@ -516,19 +512,6 @@ a {
 .back-to-desk:focus-visible {
   outline: 3px solid #2EB2C2;
   outline-offset: 2px;
-}
-
-/* Phones: just the arrow, to leave room for the bar. */
-@media (max-width: 600px) {
-  .back-to-desk {
-    width: 38px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .back-to-desk span {
-    display: none;
-  }
 }
 
 .progress-fill {
