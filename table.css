@@ -218,13 +218,13 @@ body {
     border-radius: calc(var(--panel-w) * 0.05);
     background: #23254f;
     filter: blur(calc(var(--panel-w) * 0.045));
-    transform: translate(calc(var(--panel-w) * 0.05), calc(var(--panel-w) * 0.05));
+    transform: translate(calc(var(--panel-w) * 0.03), calc(var(--panel-w) * 0.03));
     opacity: 0;
     transition: opacity 250ms ease;
 }
 
 .on-table .lift::before {
-    opacity: 0.55;
+    opacity: 0.3;
     transition-delay: calc(var(--lift-time) - 350ms);
 }
 
