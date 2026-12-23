@@ -96,6 +96,44 @@ caseStudyLink.addEventListener("click", (e) => {
     if (swiped) e.preventDefault();
 });
 
+// The voice note on the back cover.
+const voice = document.querySelector(".voice");
+const voiceAudio = voice.querySelector("audio");
+const voicePlay = voice.querySelector(".voice-play");
+const voiceSeek = voice.querySelector(".voice-seek");
+const voiceTime = voice.querySelector(".voice-time");
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+// Before it starts, show how long it is; after that, how far in it is.
+function showVoice() {
+    const length = voiceAudio.duration || Number(voice.dataset.seconds);
+    const now = voiceAudio.currentTime;
+    voiceSeek.max = length;
+    voiceSeek.value = now;
+    voiceSeek.style.setProperty("--done", `${(now / length) * 100}%`);
+    voiceSeek.setAttribute("aria-valuetext", `${clock(now)} of ${clock(Math.round(length))}`);
+    voiceTime.textContent = now > 0 ? `${clock(now)} / ${clock(Math.round(length))}` : clock(Math.round(length));
+    voice.classList.toggle("playing", !voiceAudio.paused);
+    voicePlay.setAttribute("aria-label", voiceAudio.paused ? "Play voice note" : "Pause voice note");
+}
+
+for (const type of ["loadedmetadata", "timeupdate", "play", "pause", "seeked"]) {
+    voiceAudio.addEventListener(type, showVoice);
+}
+voiceAudio.addEventListener("ended", () => { voiceAudio.currentTime = 0; });
+
+voicePlay.addEventListener("click", () => {
+    if (swiped) return;
+    // It may be refused, or interrupted by a quick pause; the button already shows which.
+    if (voiceAudio.paused) voiceAudio.play().catch(showVoice);
+    else voiceAudio.pause();
+});
+voiceSeek.addEventListener("input", () => { voiceAudio.currentTime = voiceSeek.value; });
+
+// Using the player shouldn't turn the brochure over, and dragging along it isn't a swipe.
+voice.addEventListener("click", (e) => e.stopPropagation());
+voiceSeek.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+
 let startX = null;
 let startY = null;
 

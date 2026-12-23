@@ -141,6 +141,8 @@ function pickUp() {
 function putBack() {
     if (lowering || stage.classList.contains("on-table")) return;
 
+    voiceAudio.pause();
+
     // Fold it shut first, then lay it down.
     const wasOpen = openColumns().length > 1;
     book.classList.remove("flipped");

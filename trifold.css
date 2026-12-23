@@ -292,6 +292,125 @@ body {
     text-underline-offset: 0.15em;
 }
 
+/* The voice note, in the space under the strip */
+.voice {
+    position: absolute;
+    top: calc(516 * var(--u));
+    left: calc(21 * var(--u));
+    right: calc(23 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    text-align: left;
+    cursor: default;
+}
+
+.voice-play {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    cursor: pointer;
+}
+
+.voice-play:hover {
+    background: #cf4f20;
+}
+
+.voice-play svg {
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    fill: var(--paper);
+}
+
+.voice .icon-pause,
+.voice.playing .icon-play {
+    display: none;
+}
+
+.voice.playing .icon-pause {
+    display: inline;
+}
+
+.voice-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.page .voice p {
+    margin: 0;
+    padding: 0;
+}
+
+.page .voice .voice-caption {
+    font-size: calc(10.5 * var(--u));
+    line-height: calc(14 * var(--u));
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.page .voice .voice-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(9 * var(--u));
+    line-height: calc(11 * var(--u));
+    font-weight: 500;
+}
+
+.voice-time {
+    font-variant-numeric: tabular-nums;
+}
+
+.voice-seek {
+    --done: 0%;
+    display: block;
+    width: 100%;
+    height: calc(18 * var(--u));
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    /* The line: orange up to the current point. */
+    background: linear-gradient(to right, var(--orange) var(--done), #b9b6aa var(--done)) center / 100% calc(3 * var(--u)) no-repeat;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.voice-seek::-webkit-slider-runnable-track {
+    background: none;
+}
+
+.voice-seek::-moz-range-track {
+    background: none;
+}
+
+.voice-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: calc(11 * var(--u));
+    height: calc(11 * var(--u));
+    border: 0;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.voice-seek::-moz-range-thumb {
+    width: calc(11 * var(--u));
+    height: calc(11 * var(--u));
+    border: 0;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.voice-play:focus-visible,
+.voice-seek:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
 /* Inside, left */
 .problem .band,
 .proposal .band:first-child {

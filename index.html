@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&family=Montserrat:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="trifold.css?v=1">
+    <link rel="stylesheet" href="trifold.css?v=2">
     <link rel="stylesheet" href="table.css?v=52">
 </head>
 
@@ -104,6 +104,21 @@
                             <p>Click the link below to read the complete case study.</p>
                             <a id="case-study-link" href="https://ritisha-r-verma.github.io/Portfolio-/case-study-01.html">The Sensory Loop</a>
                         </div>
+                        <!-- The voice note. data-seconds is its length, shown before it loads. -->
+                        <div class="voice" role="group" aria-label="Voice note" data-seconds="44">
+                            <button type="button" class="voice-play" aria-label="Play voice note">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path class="icon-play" d="M8 5v14l11-7z"/>
+                                    <path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/>
+                                </svg>
+                            </button>
+                            <div class="voice-body">
+                                <p class="voice-caption">Hear me talk about it instead.</p>
+                                <input class="voice-seek" type="range" min="0" max="44" step="0.1" value="0" aria-label="Position in voice note">
+                                <p class="voice-info"><span>TL;DR voice note</span><span class="voice-time">0:44</span></p>
+                            </div>
+                            <audio src="audio/voice-note.m4a?v=1" preload="metadata"></audio>
+                        </div>
                     </section>
                 </div>
 
@@ -175,8 +190,8 @@
         </figure>
     </dialog>
 
-    <script src="trifold.js?v=1"></script>
-    <script src="table.js?v=51"></script>
+    <script src="trifold.js?v=2"></script>
+    <script src="table.js?v=52"></script>
 </body>
 
 </html>
