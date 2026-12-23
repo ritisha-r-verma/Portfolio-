@@ -21,6 +21,8 @@
     --brochure-w: 70;      /* one panel's width in the drawing; table.js turns this into --table-scale */
     --table-scale: 0.5;
     --ajar: 7deg;           /* how far the cover lifts, showing the sheets inside; 0deg is shut */
+    --rest-w: 70;           /* the width it is laid out at while resting; stays the same when dragged */
+    --lean: 0deg;           /* sideways slant away from the middle of the view; set by table.js */
     --scene-w: 670;         /* the size draw_table.py prints */
     --scene-h: 971;
 
@@ -117,12 +119,12 @@ body {
 .lift {
     position: relative;
     flex: none;
-    transform: translate(0px, 0px) var(--depth) rotateX(0deg) rotateZ(0deg) translateZ(0px) scale3d(1, 1, 1);
+    transform: translate(0px, 0px) skewX(0deg) var(--depth) rotateX(0deg) rotateZ(0deg) translateZ(0px) scale3d(1, 1, 1);
     transition: transform var(--lift-time) var(--lift-ease);
 }
 
 .on-table .lift {
-    transform: var(--to-table) var(--depth) rotateX(var(--tilt)) rotateZ(var(--turn)) translateZ(0px) scale3d(var(--table-scale), var(--table-scale), var(--table-scale));
+    transform: var(--to-table) skewX(var(--lean)) var(--depth) rotateX(var(--tilt)) rotateZ(var(--turn)) translateZ(0px) scale3d(var(--table-scale), var(--table-scale), var(--table-scale));
 }
 
 /* Until table.js has sized the brochure, so it doesn't grow as the page opens. */
@@ -132,10 +134,16 @@ body {
 }
 
 /* Rises slightly when you point at it. */
+.dragging .lift,
 .on-table .lift:has(.pick-up:hover),
 .on-table .lift:has(.pick-up:focus-visible) {
-    transform: var(--to-table) var(--depth) rotateX(var(--tilt)) rotateZ(var(--turn)) translateZ(34px) scale3d(var(--table-scale), var(--table-scale), var(--table-scale));
+    transform: var(--to-table) skewX(var(--lean)) var(--depth) rotateX(var(--tilt)) rotateZ(var(--turn)) translateZ(10px) scale3d(var(--table-scale), var(--table-scale), var(--table-scale));
     transition-duration: 350ms;
+}
+
+/* While dragged it follows the pointer exactly, and stays slightly raised. */
+.stage.dragging .lift {
+    transition: none;
 }
 
 /* ---------- Folded on the table ----------
@@ -143,7 +151,7 @@ body {
    .resting = lying still, laid out at about the size it is seen, so the print stays clean */
 
 .stage.resting {
-    --panel-w: calc(var(--brochure-w) * var(--s) * 1.1);
+    --panel-w: calc(var(--rest-w) * var(--s) * 1.1);
     --u: calc(var(--panel-w) / 260);
 }
 
@@ -226,11 +234,16 @@ body {
     padding: 0;
     border: 0;
     background: none;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: none; /* a finger drags the brochure, not the page */
     transform: translateZ(calc(var(--panel-w) * 0.06));
     visibility: hidden;
     opacity: 0;
     transition: opacity 250ms ease, visibility 0s linear 250ms;
+}
+
+.dragging .pick-up {
+    cursor: grabbing;
 }
 
 .on-table .pick-up {
