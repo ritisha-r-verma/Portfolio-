@@ -149,6 +149,11 @@ a {
   overflow-y: auto;
 }
 
+/* No nav rail beside it (the published case study): same margin on the left. */
+.content:where(:first-child) {
+  padding-left: var(--frame-pad);
+}
+
 .col {
   display: flex;
   flex-direction: column;
@@ -453,6 +458,77 @@ a {
   background: var(--white);
   border-radius: 999px;
   cursor: pointer;
+}
+
+/* Case study 1: "Back to desk" sits in the same row, left of the bar, at the
+   bar's height, so the row stays --progress-bar-height tall. */
+.progress-header--back {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-header--back .progress-track {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.back-to-desk {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: clamp(26px, 3vw, 34px);
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+/* A larger area to tap than the button itself. */
+.back-to-desk::after {
+  content: '';
+  position: absolute;
+  inset: -8px -5px;
+}
+
+.back-to-desk svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-to-desk:hover {
+  background: #BCD9F5;
+}
+
+.back-to-desk:focus-visible {
+  outline: 3px solid #2EB2C2;
+  outline-offset: 2px;
+}
+
+/* Phones: just the arrow, to leave room for the bar. */
+@media (max-width: 600px) {
+  .back-to-desk {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .back-to-desk span {
+    display: none;
+  }
 }
 
 .progress-fill {
